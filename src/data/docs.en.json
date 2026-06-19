@@ -1,0 +1,2293 @@
+[
+  {
+    "category": "React Hooks",
+    "categorySlug": "react-hooks",
+    "description": "It explains React hooks from scratch to advanced level.",
+    "items": [
+      {
+        "title": "useState",
+        "slug": "use-state",
+        "level": "Beginner",
+        "summary": "It is used to keep changing data within the component.",
+        "purpose": "Manages UI states such as button click, input value, modal open/close state, active tab and counter.",
+        "sections": [
+          {
+            "heading": "What is useState?",
+            "content": "useState allows you to create a state within a function component. When the state changes, React renders the component again and the data on the screen is updated."
+          },
+          {
+            "heading": "When to use?",
+            "content": "It is used for local information that needs to change on the screen as a result of the user's interaction. For global application data, Redux or Context may be more suitable."
+          },
+          {
+            "heading": "Professional approach",
+            "content": "Keep the state as close to where the component needs it as possible. Unnecessary global state complicates the application."
+          }
+        ],
+        "syntax": "const [value, setValue] = useState(initialValue);",
+        "code": "import { useState } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n\n  return (\n    <button onClick={() => setCount((current) => current + 1)}>\n      Sayı: {count}\n    </button>\n  );\n}\n\nexport default Counter;",
+        "tips": [
+          "The state is not changed directly, the setter function is used.",
+          "It is safer to use functional update when updating based on the previous value.",
+          "Keep State minimal; Putting computable values ​​into state."
+        ],
+        "mistakes": [
+          "It is wrong to write count = count + 1.",
+          "Constantly calling setState while rendering produces an endless render loop.",
+          "Managing too many interrelated states separately can lead to confusion."
+        ],
+        "task": "Write a counter component with increment, decrement and reset buttons.",
+        "prerequisites": [
+          "Run the React project.",
+          "Import the relevant hook from React.",
+          "Apply the example inside a small component."
+        ],
+        "steps": [
+          "First define the goal for useState: Manages UI states such as button click, input value, modal open/close state, active tab and counter.",
+          "Set up the base structure and use this syntax as your starting point: const [value, setValue] = useState(initialValue);",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Write a counter component with increment, decrement and reset buttons."
+        ],
+        "deepDive": "useState should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useEffect",
+        "slug": "use-effect",
+        "level": "Beginner",
+        "summary": "The component runs side effects after rendering.",
+        "purpose": "It manages non-rendering tasks such as API requests, document title updates, event listener binding and timer creation.",
+        "sections": [
+          {
+            "heading": "What is useEffect?",
+            "content": "useEffect is a hook that runs after the component is drawn to the screen. It allows you to safely run side effects after React's rendering process."
+          },
+          {
+            "heading": "dependency array",
+            "content": "The second parameter, dependency array, determines which values the effect will run again when changed."
+          },
+          {
+            "heading": "clean up",
+            "content": "If you are using event listener, interval or subscription, you must return the cleanup function from effect."
+          }
+        ],
+        "syntax": "useEffect(() => { /* effect */ return () => {}; }, [deps]);",
+        "code": "import { useEffect, useState } from 'react';\n\nfunction Clock() {\n  const [time, setTime] = useState(new Date());\n\n  useEffect(() => {\n    const id = setInterval(() => setTime(new Date()), 1000);\n    return () => clearInterval(id);\n  }, []);\n\n  return <time>{time.toLocaleTimeString('tr-TR')}</time>;\n}",
+        "tips": [
+          "Add the variables you wrote in Effect to the dependency array.",
+          "Writing a cleanup reduces the risk of memory leaks.",
+          "Consider using a regular variable or useMemo instead of effect to derive data."
+        ],
+        "mistakes": [
+          "If the empty dependency array is forgotten, the effect can work in every render.",
+          "The interval without cleanup continues to run in the background.",
+          "Setting unnecessary states in the effect produces extra rendering."
+        ],
+        "task": "Write a component that updates the page title with the value written to the input.",
+        "prerequisites": [
+          "Run the React project.",
+          "Import the relevant hook from React.",
+          "Apply the example inside a small component."
+        ],
+        "steps": [
+          "First define the goal for useEffect: It manages non-rendering tasks such as API requests, document title updates, event listener binding and timer creation.",
+          "Set up the base structure and use this syntax as your starting point: useEffect(() => { /* effect */ return () => {}; }, [deps]);",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Write a component that updates the page title with the value written to the input."
+        ],
+        "deepDive": "useEffect should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useRef",
+        "slug": "use-ref",
+        "level": "Beginner",
+        "summary": "Stores value or DOM reference without triggering render.",
+        "purpose": "It is used in situations such as input focusing, keeping the previous value, storing the timer id and specifying the GSAP target.",
+        "sections": [
+          {
+            "heading": "What is useRef?",
+            "content": "useRef returns a mutable object. When the current field is changed, the component will not be re-rendered."
+          },
+          {
+            "heading": "DOM reference",
+            "content": "You can directly access the DOM node by binding a ref to an element. This is frequently used in GSAP animations."
+          }
+        ],
+        "syntax": "const elementRef = useRef(null);",
+        "code": "import { useRef } from 'react';\n\nfunction FocusInput() {\n  const inputRef = useRef(null);\n\n  return (\n    <>\n      <input ref={inputRef} />\n      <button onClick={() => inputRef.current.focus()}>Odakla</button>\n    </>\n  );\n}",
+        "tips": [
+          "Keep the data that needs to appear in the UI in state instead of ref.",
+          "Ref is useful for storing values between renders."
+        ],
+        "mistakes": [
+          "Thinking that the value on the screen will be automatically updated when ref.current changes.",
+          "Storing every data with a ref and escaping the React state model."
+        ],
+        "task": "Write a small search component that focuses the input when the button is pressed.",
+        "prerequisites": [
+          "Run the React project.",
+          "Import the relevant hook from React.",
+          "Apply the example inside a small component."
+        ],
+        "steps": [
+          "First define the goal for useRef: It is used in situations such as input focusing, keeping the previous value, storing the timer id and specifying the GSAP target.",
+          "Set up the base structure and use this syntax as your starting point: const elementRef = useRef(null);",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Write a small search component that focuses the input when the button is pressed."
+        ],
+        "deepDive": "useRef should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useMemo",
+        "slug": "use-memo",
+        "level": "Intermediate",
+        "summary": "It is used to cache expensive calculations.",
+        "purpose": "Reduces unnecessary repetition when filtering, sorting, or performing complex calculations on large lists.",
+        "sections": [
+          {
+            "heading": "What is useMemo?",
+            "content": "useMemo reuses the calculated result as long as the dependency values do not change."
+          },
+          {
+            "heading": "When is it necessary?",
+            "content": "It is not used for every small transaction. It makes sense in calculations with real performance costs."
+          }
+        ],
+        "syntax": "const value = useMemo(() => expensiveCalculation(data), [data]);",
+        "code": "const filteredProducts = useMemo(() => {\n  return products.filter((product) => product.title.includes(search));\n}, [products, search]);",
+        "tips": [
+          "Write the code simply first, add useMemo if there is a performance problem.",
+          "Keeping the dependency array correct ensures that the cache works correctly."
+        ],
+        "mistakes": [
+          "Wrapping useMemo in every variable makes the code unnecessarily complex.",
+          "Missing dependency indicates stale data."
+        ],
+        "task": "Filter a product list by search term with useMemo.",
+        "prerequisites": [
+          "Run the React project.",
+          "Import the relevant hook from React.",
+          "Apply the example inside a small component."
+        ],
+        "steps": [
+          "First define the goal for useMemo: Reduces unnecessary repetition when filtering, sorting, or performing complex calculations on large lists.",
+          "Set up the base structure and use this syntax as your starting point: const value = useMemo(() => expensiveCalculation(data), [data]);",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Filter a product list by search term with useMemo."
+        ],
+        "deepDive": "useMemo should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useCallback",
+        "slug": "use-callback",
+        "level": "Intermediate",
+        "summary": "It is used to cache the function reference.",
+        "purpose": "It reduces unnecessary renders when passing functions as props to memoized child components.",
+        "sections": [
+          {
+            "heading": "What is useCallback?",
+            "content": "useCallback returns the same function reference as long as the dependency does not change."
+          },
+          {
+            "heading": "Relationship to React.memo",
+            "content": "If the child component is wrapped in React.memo, changing the function reference may cause a re-render."
+          }
+        ],
+        "syntax": "const handleClick = useCallback(() => {}, [deps]);",
+        "code": "const handleSelect = useCallback((id) => {\n  setSelectedId(id);\n}, []);",
+        "tips": [
+          "Don't overuse without measuring.",
+          "Write down the exact values you used in the dependency list."
+        ],
+        "mistakes": [
+          "I think useCallback always improves performance.",
+          "Using old closure due to missing dependency."
+        ],
+        "task": "Create an example that manages list item selection with useCallback.",
+        "prerequisites": [
+          "Run the React project.",
+          "Import the relevant hook from React.",
+          "Apply the example inside a small component."
+        ],
+        "steps": [
+          "First define the goal for useCallback: It reduces unnecessary renders when passing functions as props to memoized child components.",
+          "Set up the base structure and use this syntax as your starting point: const handleClick = useCallback(() => {}, [deps]);",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Create an example that manages list item selection with useCallback."
+        ],
+        "deepDive": "useCallback should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useContext",
+        "slug": "use-context",
+        "level": "Intermediate",
+        "summary": "Accesses context data without props drilling.",
+        "purpose": "It is used to share data needed by many components such as theme, language, auth user.",
+        "sections": [
+          {
+            "heading": "What is useContext?",
+            "content": "It allows reading the value given by the Context Provider in the component."
+          },
+          {
+            "heading": "Will it replace Redux?",
+            "content": "Suitable for simple global data; Redux is more powerful when it comes to complex state, async flow and devtools needs."
+          }
+        ],
+        "syntax": "const value = useContext(MyContext);",
+        "code": "const ThemeContext = createContext('light');\nconst theme = useContext(ThemeContext);",
+        "tips": [
+          "Do not create large objects whose context value changes frequently.",
+          "Keep the provider limit to the area needed."
+        ],
+        "mistakes": [
+          "Putting the entire application state into a single context.",
+          "Trying to read context without a provider."
+        ],
+        "task": "Write a component that displays the theme name with context.",
+        "prerequisites": [
+          "Run the React project.",
+          "Import the relevant hook from React.",
+          "Apply the example inside a small component."
+        ],
+        "steps": [
+          "First define the goal for useContext: It is used to share data needed by many components such as theme, language, auth user.",
+          "Set up the base structure and use this syntax as your starting point: const value = useContext(MyContext);",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Write a component that displays the theme name with context."
+        ],
+        "deepDive": "useContext should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useReducer",
+        "slug": "use-reducer",
+        "level": "Advanced",
+        "summary": "It manages complex local state with reducer logic.",
+        "purpose": "It provides regular state management for forms, steppers and local workflows with multiple state transitions.",
+        "sections": [
+          {
+            "heading": "What is useReducer?",
+            "content": "It manages state updates with action and reducer functions."
+          },
+          {
+            "heading": "When to choose?",
+            "content": "If state transitions branch a lot, useReducer would be more readable instead of useState."
+          }
+        ],
+        "syntax": "const [state, dispatch] = useReducer(reducer, initialState);",
+        "code": "function reducer(state, action) {\n  switch (action.type) {\n    case 'increment': return { count: state.count + 1 };\n    default: return state;\n  }\n}",
+        "tips": [
+          "Reducer must be pure function.",
+          "Choose action names that are meaningful."
+        ],
+        "mistakes": [
+          "Making API calls in Reducer.",
+          "Mutating State."
+        ],
+        "task": "Write a reducer with increase/decrease/reset actions.",
+        "prerequisites": [
+          "Run the React project.",
+          "Import the relevant hook from React.",
+          "Apply the example inside a small component."
+        ],
+        "steps": [
+          "First define the goal for useReducer: It provides regular state management for forms, steppers and local workflows with multiple state transitions.",
+          "Set up the base structure and use this syntax as your starting point: const [state, dispatch] = useReducer(reducer, initialState);",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Write a reducer with increase/decrease/reset actions."
+        ],
+        "deepDive": "useReducer should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Custom Hook",
+        "slug": "custom-hooks",
+        "level": "Advanced",
+        "summary": "Extracts the repeating hook logic to the function.",
+        "purpose": "It makes repetitive behaviors like search, localStorage, fetch, media query or animation shareable.",
+        "sections": [
+          {
+            "heading": "What is Custom Hook?",
+            "content": "It is a JavaScript function whose name starts with use and in which other hooks can be used."
+          },
+          {
+            "heading": "Why is it used?",
+            "content": "It keeps the components simple and makes the behavior reusable."
+          }
+        ],
+        "syntax": "function useSomething() { return value; }",
+        "code": "function useLocalStorage(key, initialValue) {\n  const [value, setValue] = useState(() => localStorage.getItem(key) || initialValue);\n  return [value, setValue];\n}",
+        "tips": [
+          "Hook must follow the rules.",
+          "Name the return values clearly."
+        ],
+        "mistakes": [
+          "Summoning Hook in condition.",
+          "Trying to render a component in a custom hook."
+        ],
+        "task": "Write a hook called useWindowWidth that returns the screen width.",
+        "prerequisites": [
+          "Run the React project.",
+          "Import the relevant hook from React.",
+          "Apply the example inside a small component."
+        ],
+        "steps": [
+          "First define the goal for Custom Hook: It makes repetitive behaviors like search, localStorage, fetch, media query or animation shareable.",
+          "Set up the base structure and use this syntax as your starting point: function useSomething() { return value; }",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Write a hook called useWindowWidth that returns the screen width."
+        ],
+        "deepDive": "Custom Hook should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useId",
+        "slug": "use-id",
+        "level": "Intermediate",
+        "summary": "Generates unique id for accessible form elements.",
+        "purpose": "It produces non-conflicting id values in label and input matches.",
+        "sections": [
+          {
+            "heading": "What is useId?",
+            "content": "It is the hook used by React to generate stable and unique id."
+          }
+        ],
+        "syntax": "const id = useId();",
+        "code": "const emailId = useId();\n<label htmlFor={emailId}>Email</label>\n<input id={emailId} />",
+        "tips": [
+          "Using useId to generate list key.",
+          "It is very useful in form accessibility."
+        ],
+        "mistakes": [
+          "Using useId for array map key.",
+          "Forgetting to match Label htmlFor and input id."
+        ],
+        "task": "Write a form field with a label-input match.",
+        "prerequisites": [
+          "Run the React project.",
+          "Import the relevant hook from React.",
+          "Apply the example inside a small component."
+        ],
+        "steps": [
+          "First define the goal for useId: It produces non-conflicting id values in label and input matches.",
+          "Set up the base structure and use this syntax as your starting point: const id = useId();",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Write a form field with a label-input match."
+        ],
+        "deepDive": "useId should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useLayoutEffect",
+        "slug": "use-layout-effect",
+        "level": "Advanced",
+        "summary": "Runs synchronous effect before paint.",
+        "purpose": "It is used in special cases where DOM measurement and layout correction are required.",
+        "sections": [
+          {
+            "heading": "What is useLayoutEffect?",
+            "content": "It is a type of effect that runs before the browser paints. If used incorrectly it may affect performance."
+          }
+        ],
+        "syntax": "useLayoutEffect(() => {}, []);",
+        "code": "useLayoutEffect(() => {\n  const width = boxRef.current.getBoundingClientRect().width;\n  setWidth(width);\n}, []);",
+        "tips": [
+          "In most cases useEffect is sufficient.",
+          "Think in measurement and visual anti-splash scenarios."
+        ],
+        "mistakes": [
+          "Using useLayoutEffect instead of every effect.",
+          "Delaying paint with heavy processing."
+        ],
+        "task": "Measure the width of a box and print it on the screen.",
+        "prerequisites": [
+          "Run the React project.",
+          "Import the relevant hook from React.",
+          "Apply the example inside a small component."
+        ],
+        "steps": [
+          "First define the goal for useLayoutEffect: It is used in special cases where DOM measurement and layout correction are required.",
+          "Set up the base structure and use this syntax as your starting point: useLayoutEffect(() => {}, []);",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Measure the width of a box and print it on the screen."
+        ],
+        "deepDive": "useLayoutEffect should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Redux",
+    "categorySlug": "redux",
+    "description": "Modern global state management with Redux Toolkit.",
+    "items": [
+      {
+        "title": "What is Redux?",
+        "slug": "redux-nedir",
+        "level": "Beginner",
+        "summary": "Centrally manages application-wide state.",
+        "purpose": "It keeps the data shared by many components organized.",
+        "sections": [
+          {
+            "heading": "Redux logic",
+            "content": "Redux keeps the state in the store and manages the changes with the action/reducer flow."
+          }
+        ],
+        "syntax": "store -> action -> reducer -> new state",
+        "code": "dispatch(addTodo('Redux öğren'))",
+        "tips": [
+          "Not every state has to be global."
+        ],
+        "mistakes": [
+          "Moving small local state to Redux."
+        ],
+        "task": "Design a favorite topic list with Redux.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for What is Redux?: It keeps the data shared by many components organized.",
+          "Set up the base structure and use this syntax as your starting point: store -> action -> reducer -> new state",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Design a favorite topic list with Redux."
+        ],
+        "deepDive": "What is Redux? should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "What is Store?",
+        "slug": "store",
+        "level": "Beginner",
+        "summary": "It is the hub that holds the Redux state tree.",
+        "purpose": "Combines slice reducers.",
+        "sections": [
+          {
+            "heading": "Store mission",
+            "content": "It is created with configureStore and given to React with Provider."
+          }
+        ],
+        "syntax": "configureStore({ reducer: {} })",
+        "code": "export const store = configureStore({ reducer: { ui: uiReducer } });",
+        "tips": [
+          "Store is created in one place."
+        ],
+        "mistakes": [
+          "Creating a store in each component."
+        ],
+        "task": "Add theme and ui slices to the store.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for What is Store?: Combines slice reducers.",
+          "Set up the base structure and use this syntax as your starting point: configureStore({ reducer: {} })",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Add theme and ui slices to the store."
+        ],
+        "deepDive": "What is Store? should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "What is Slice?",
+        "slug": "slice",
+        "level": "Beginner",
+        "summary": "It defines state, reducer and actions together.",
+        "purpose": "It simplifies Redux code.",
+        "sections": [
+          {
+            "heading": "createSlice",
+            "content": "It is one of the most useful APIs of Redux Toolkit."
+          }
+        ],
+        "syntax": "createSlice({ name, initialState, reducers })",
+        "code": "const uiSlice = createSlice({ name: 'ui', initialState, reducers: { toggle() {} } });",
+        "tips": [
+          "Choose slice names based on domain."
+        ],
+        "mistakes": [
+          "Filling the entire state into a single slice."
+        ],
+        "task": "Type slice for sidebar open/close state.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for What is Slice?: It simplifies Redux code.",
+          "Set up the base structure and use this syntax as your starting point: createSlice({ name, initialState, reducers })",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Type slice for sidebar open/close state."
+        ],
+        "deepDive": "What is Slice? should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "What is Reducer?",
+        "slug": "reducer",
+        "level": "Beginner",
+        "summary": "It is the function that updates the state according to the action.",
+        "purpose": "Makes State passes predictable.",
+        "sections": [
+          {
+            "heading": "Reducer rule",
+            "content": "The same input should produce the same output."
+          }
+        ],
+        "syntax": "(state, action) => newState",
+        "code": "toggleSidebar(state) { state.open = !state.open; }",
+        "tips": [
+          "Thanks to Immer in the Toolkit, you can write like a mutation."
+        ],
+        "mistakes": [
+          "Performing async operations in Reducer."
+        ],
+        "task": "Write reducer that updates searchTerm.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for What is Reducer?: Makes State passes predictable.",
+          "Set up the base structure and use this syntax as your starting point: (state, action) => newState",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Write reducer that updates searchTerm."
+        ],
+        "deepDive": "What is Reducer? should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "What is Action?",
+        "slug": "action",
+        "level": "Beginner",
+        "summary": "It is the object that expresses the intention to change the state.",
+        "purpose": "It tells the Reducer what to do.",
+        "sections": [
+          {
+            "heading": "action payload",
+            "content": "The payload carries additional data required by the reducer."
+          }
+        ],
+        "syntax": "{ type, payload }",
+        "code": "dispatch(setSearchTerm('useState'))",
+        "tips": [
+          "Action names should describe the behavior."
+        ],
+        "mistakes": [
+          "Using ambiguous action names."
+        ],
+        "task": "Dispatch the setActiveCategory action.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for What is Action?: It tells the Reducer what to do.",
+          "Set up the base structure and use this syntax as your starting point: { type, payload }",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Dispatch the setActiveCategory action."
+        ],
+        "deepDive": "What is Action? should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useSelector",
+        "slug": "use-selector",
+        "level": "Beginner",
+        "summary": "Reads data from Redux state.",
+        "purpose": "Selects the global state piece that the component needs.",
+        "sections": [
+          {
+            "heading": "Selector logic",
+            "content": "Getting only the required space from the state tree is important for rendering performance."
+          }
+        ],
+        "syntax": "const value = useSelector(selector)",
+        "code": "const theme = useSelector((state) => state.theme.activeTheme);",
+        "tips": [
+          "Defining selectors externally increases reuse."
+        ],
+        "mistakes": [
+          "Selecting a state object that is larger than necessary."
+        ],
+        "task": "List favorite topics with useSelector.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for useSelector: Selects the global state piece that the component needs.",
+          "Set up the base structure and use this syntax as your starting point: const value = useSelector(selector)",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: List favorite topics with useSelector."
+        ],
+        "deepDive": "useSelector should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useDispatch",
+        "slug": "use-dispatch",
+        "level": "Beginner",
+        "summary": "It is used to send action.",
+        "purpose": "Connects user interactions to Redux state change.",
+        "sections": [
+          {
+            "heading": "dispatch",
+            "content": "It is used as dispatch(actionCreator(payload))."
+          }
+        ],
+        "syntax": "const dispatch = useDispatch()",
+        "code": "dispatch(toggleSidebar())",
+        "tips": [
+          "Use dispatch in event handler."
+        ],
+        "mistakes": [
+          "Calling dispatch during rendering."
+        ],
+        "task": "Write theme changing dispatch.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for useDispatch: Connects user interactions to Redux state change.",
+          "Set up the base structure and use this syntax as your starting point: const dispatch = useDispatch()",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Write theme changing dispatch."
+        ],
+        "deepDive": "useDispatch should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "createSlice",
+        "slug": "create-slice",
+        "level": "Intermediate",
+        "summary": "It automatically generates action creators and reducers.",
+        "purpose": "Reduces classic Redux boilerplate code.",
+        "sections": [
+          {
+            "heading": "createSlice advantage",
+            "content": "It eliminates the burden of writing action types."
+          }
+        ],
+        "syntax": "createSlice({ name, initialState, reducers })",
+        "code": "export const { setTheme } = themeSlice.actions;",
+        "tips": [
+          "Keep reducers small and clear."
+        ],
+        "mistakes": [
+          "Putting unrelated states into the same slice."
+        ],
+        "task": "Add toggleFavorite into docsSlice.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for createSlice: Reduces classic Redux boilerplate code.",
+          "Set up the base structure and use this syntax as your starting point: createSlice({ name, initialState, reducers })",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Add toggleFavorite into docsSlice."
+        ],
+        "deepDive": "createSlice should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "configureStore",
+        "slug": "configure-store",
+        "level": "Intermediate",
+        "summary": "Creates a modern Redux store.",
+        "purpose": "It comes ready with DevTools and middleware defaults.",
+        "sections": [
+          {
+            "heading": "configureStore",
+            "content": "It is the recommended store installation of Redux Toolkit."
+          }
+        ],
+        "syntax": "configureStore({ reducer })",
+        "code": "const store = configureStore({ reducer: { docs: docsReducer } });",
+        "tips": [
+          "Use configureStore instead of old createStore."
+        ],
+        "mistakes": [
+          "Giving the wrong store to the provider."
+        ],
+        "task": "Combine theme, ui and docs reducers.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for configureStore: It comes ready with DevTools and middleware defaults.",
+          "Set up the base structure and use this syntax as your starting point: configureStore({ reducer })",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Combine theme, ui and docs reducers."
+        ],
+        "deepDive": "configureStore should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Async data logic",
+        "slug": "async-veri-mantigi",
+        "level": "Advanced",
+        "summary": "It is the logic of connecting API data to the Redux stream.",
+        "purpose": "Manages loading, success and error situations.",
+        "sections": [
+          {
+            "heading": "Async approach",
+            "content": "createAsyncThunk or RTK Query can be used. Since local JSON is used in this project, the data comes synchronously."
+          }
+        ],
+        "syntax": "pending / fulfilled / rejected",
+        "code": "createAsyncThunk('docs/fetch', async () => response.json())",
+        "tips": [
+          "Don't forget loading and error states."
+        ],
+        "mistakes": [
+          "Async manage the result directly within the component."
+        ],
+        "task": "Design docs screen with fake loading state.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for Async data logic: Manages loading, success and error situations.",
+          "Set up the base structure and use this syntax as your starting point: pending / fulfilled / rejected",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Design docs screen with fake loading state."
+        ],
+        "deepDive": "Async data logic should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "When to use Redux?",
+        "slug": "redux-ne-zaman-kullanilmali",
+        "level": "Intermediate",
+        "summary": "It should be used when global state is needed.",
+        "purpose": "It makes shared complex state centralized and traceable.",
+        "sections": [
+          {
+            "heading": "decision criterion",
+            "content": "Redux makes sense if a data is used and updated by many remote components."
+          }
+        ],
+        "syntax": "local state vs global state",
+        "code": "// tema, kullanıcı, favoriler, sepet: Redux için uygundur",
+        "tips": [
+          "Consider local state first, move it to Redux if the need grows."
+        ],
+        "mistakes": [
+          "Using Redux for every small input."
+        ],
+        "task": "List which states to migrate to Redux.",
+        "prerequisites": [
+          "Install @reduxjs/toolkit and react-redux.",
+          "Make sure the store is connected through Provider.",
+          "Watch state changes with Redux DevTools."
+        ],
+        "steps": [
+          "First define the goal for When to use Redux?: It makes shared complex state centralized and traceable.",
+          "Set up the base structure and use this syntax as your starting point: local state vs global state",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: List which states to migrate to Redux."
+        ],
+        "deepDive": "When to use Redux? should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      }
+    ]
+  },
+  {
+    "category": "GSAP",
+    "categorySlug": "gsap",
+    "description": "GSAP guide to professional web animations.",
+    "items": [
+      {
+        "title": "What is GSAP?",
+        "slug": "gsap-nedir",
+        "level": "Beginner",
+        "summary": "It is a high performance animation library.",
+        "purpose": "Creates UI inputs, micro-interactions and timeline animations.",
+        "sections": [
+          {
+            "heading": "GSAP logic",
+            "content": "Changes the CSS/transform values of elements over time."
+          }
+        ],
+        "syntax": "gsap.to(target, vars)",
+        "code": "gsap.to('.box', { x: 100, duration: 1 });",
+        "tips": [
+          "Transform animations are more performant."
+        ],
+        "mistakes": [
+          "Making expensive animations that change layout."
+        ],
+        "task": "Move one box to the right.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for What is GSAP?: Creates UI inputs, micro-interactions and timeline animations.",
+          "Set up the base structure and use this syntax as your starting point: gsap.to(target, vars)",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Move one box to the right."
+        ],
+        "deepDive": "What is GSAP? should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "gsap.to()",
+        "slug": "to",
+        "level": "Beginner",
+        "summary": "Animates from current state to target values.",
+        "purpose": "Moves an element to a specific end position.",
+        "sections": [
+          {
+            "heading": "use of",
+            "content": "It is the most commonly used GSAP method."
+          }
+        ],
+        "syntax": "gsap.to(target, { x: 100 })",
+        "code": "gsap.to(cardRef.current, { y: -10, opacity: 1 });",
+        "tips": [
+          "Control the feel with duration and ease."
+        ],
+        "mistakes": [
+          "Managing the same element with overlapping animations."
+        ],
+        "task": "Enlarge the card when you press the button.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for gsap.to(): Moves an element to a specific end position.",
+          "Set up the base structure and use this syntax as your starting point: gsap.to(target, { x: 100 })",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Enlarge the card when you press the button."
+        ],
+        "deepDive": "gsap.to() should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "gsap.from()",
+        "slug": "from",
+        "level": "Beginner",
+        "summary": "Animates from the initial value to the current value.",
+        "purpose": "Ideal for intro animations.",
+        "sections": [
+          {
+            "heading": "Usage of from",
+            "content": "The element is in its normal state, the animation comes to it from the given start."
+          }
+        ],
+        "syntax": "gsap.from(target, { y: 20, opacity: 0 })",
+        "code": "gsap.from('.title', { y: 24, opacity: 0 });",
+        "tips": [
+          "It gives clean results in Hero titles."
+        ],
+        "mistakes": [
+          "Coinciding the initial opacity value with CSS."
+        ],
+        "task": "Fetch the title from below.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for gsap.from(): Ideal for intro animations.",
+          "Set up the base structure and use this syntax as your starting point: gsap.from(target, { y: 20, opacity: 0 })",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Fetch the title from below."
+        ],
+        "deepDive": "gsap.from() should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "gsap.fromTo()",
+        "slug": "to-from-fromto",
+        "level": "Intermediate",
+        "summary": "It clearly defines the start and end value.",
+        "purpose": "It clearly controls both ends of the animation.",
+        "sections": [
+          {
+            "heading": "fromTo",
+            "content": "You write the initial and target values in the same call."
+          }
+        ],
+        "syntax": "gsap.fromTo(target, fromVars, toVars)",
+        "code": "gsap.fromTo('.card', { y: 20, opacity: 0 }, { y: 0, opacity: 1 });",
+        "tips": [
+          "It is safe for repeatable animations."
+        ],
+        "mistakes": [
+          "Writing conflicting values in from and to objects."
+        ],
+        "task": "Make the cards visible.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for gsap.fromTo(): It clearly controls both ends of the animation.",
+          "Set up the base structure and use this syntax as your starting point: gsap.fromTo(target, fromVars, toVars)",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Make the cards visible."
+        ],
+        "deepDive": "gsap.fromTo() should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "timeline",
+        "slug": "timeline",
+        "level": "Intermediate",
+        "summary": "Queues animations.",
+        "purpose": "Creates rhythm for hero and page entries.",
+        "sections": [
+          {
+            "heading": "timeline",
+            "content": "Plays multiple animations in a controlled order."
+          }
+        ],
+        "syntax": "const tl = gsap.timeline();",
+        "code": "tl.from('.title', { y: 20 }).from('.card', { opacity: 0, stagger: 0.1 });",
+        "tips": [
+          "Timeline provides readable animation choreography."
+        ],
+        "mistakes": [
+          "Writing each animation independently and losing timing."
+        ],
+        "task": "Title, description and play cards in order.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for timeline: Creates rhythm for hero and page entries.",
+          "Set up the base structure and use this syntax as your starting point: const tl = gsap.timeline();",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Title, description and play cards in order."
+        ],
+        "deepDive": "timeline should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "stagger",
+        "slug": "stagger",
+        "level": "Intermediate",
+        "summary": "Plays list elements with intermittent animation.",
+        "purpose": "It gives a natural feeling of entry in card grids.",
+        "sections": [
+          {
+            "heading": "stagger",
+            "content": "Applies the same animation to multiple elements with small delays."
+          }
+        ],
+        "syntax": "stagger: 0.08",
+        "code": "gsap.from('.topic-card', { y: 18, opacity: 0, stagger: 0.08 });",
+        "tips": [
+          "The range 0.05-0.12 is generally sufficient."
+        ],
+        "mistakes": [
+          "Keeping the user waiting with a very high stagger."
+        ],
+        "task": "Bring six cards in order.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for stagger: It gives a natural feeling of entry in card grids.",
+          "Set up the base structure and use this syntax as your starting point: stagger: 0.08",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Bring six cards in order."
+        ],
+        "deepDive": "stagger should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "leasing",
+        "slug": "easing",
+        "level": "Beginner",
+        "summary": "Determines the speed curve of the animation.",
+        "purpose": "It makes the movement feel natural, not mechanical.",
+        "sections": [
+          {
+            "heading": "Ease",
+            "content": "Values like power2.out determine the input/output feel."
+          }
+        ],
+        "syntax": "ease: 'power3.out'",
+        "code": "gsap.to('.box', { x: 80, ease: 'power3.out' });",
+        "tips": [
+          "Out easing on UI inputs feels smooth."
+        ],
+        "mistakes": [
+          "Using linear everywhere."
+        ],
+        "task": "Try different leases.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for leasing: It makes the movement feel natural, not mechanical.",
+          "Set up the base structure and use this syntax as your starting point: ease: 'power3.out'",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Try different leases."
+        ],
+        "deepDive": "leasing should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "duration",
+        "slug": "duration",
+        "level": "Beginner",
+        "summary": "Determines the animation duration.",
+        "purpose": "It controls the perception of speed.",
+        "sections": [
+          {
+            "heading": "Duration",
+            "content": "It is written in seconds."
+          }
+        ],
+        "syntax": "duration: 0.6",
+        "code": "gsap.to('.box', { opacity: 1, duration: 0.6 });",
+        "tips": [
+          "For UI, 0.3-0.8 seconds is good most of the time."
+        ],
+        "mistakes": [
+          "Slowing down the flow with too long animation."
+        ],
+        "task": "Try the same animation with three different durations.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for duration: It controls the perception of speed.",
+          "Set up the base structure and use this syntax as your starting point: duration: 0.6",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Try the same animation with three different durations."
+        ],
+        "deepDive": "duration should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "delay",
+        "slug": "delay",
+        "level": "Beginner",
+        "summary": "Starts the animation with a delay.",
+        "purpose": "It simply establishes the sequential feeling.",
+        "sections": [
+          {
+            "heading": "delay",
+            "content": "Adds a waiting time before the animation starts."
+          }
+        ],
+        "syntax": "delay: 0.2",
+        "code": "gsap.from('.cta', { opacity: 0, delay: 0.3 });",
+        "tips": [
+          "Don't exaggerate the delay, the timeline is more controlled."
+        ],
+        "mistakes": [
+          "Making the site feel slow with too much delay."
+        ],
+        "task": "Show CTA button with delay.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for delay: It simply establishes the sequential feeling.",
+          "Set up the base structure and use this syntax as your starting point: delay: 0.2",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Show CTA button with delay."
+        ],
+        "deepDive": "delay should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "repeat",
+        "slug": "repeat",
+        "level": "Intermediate",
+        "summary": "Makes the animation repeat.",
+        "purpose": "It creates micro movements that attract attention.",
+        "sections": [
+          {
+            "heading": "Repeat",
+            "content": "A value of -1 means infinite repetition."
+          }
+        ],
+        "syntax": "repeat: -1",
+        "code": "gsap.to('.pulse', { scale: 1.05, repeat: -1, yoyo: true });",
+        "tips": [
+          "Don't make endless animations too distracting."
+        ],
+        "mistakes": [
+          "Making very large movements repeated endlessly."
+        ],
+        "task": "Write a small pulse animation.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for repeat: It creates micro movements that attract attention.",
+          "Set up the base structure and use this syntax as your starting point: repeat: -1",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Write a small pulse animation."
+        ],
+        "deepDive": "repeat should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "yoyo",
+        "slug": "yoyo",
+        "level": "Intermediate",
+        "summary": "Plays the animation in reverse on replay.",
+        "purpose": "It creates breathing movements.",
+        "sections": [
+          {
+            "heading": "yoyo",
+            "content": "When used with repeat, the animation flows back and forth."
+          }
+        ],
+        "syntax": "repeat: -1, yoyo: true",
+        "code": "gsap.to('.dot', { x: 40, repeat: -1, yoyo: true });",
+        "tips": [
+          "Use it for loaders and small highlights."
+        ],
+        "mistakes": [
+          "Doing hard jumping reps without a yoyo."
+        ],
+        "task": "Make a progress indicator animation.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for yoyo: It creates breathing movements.",
+          "Set up the base structure and use this syntax as your starting point: repeat: -1, yoyo: true",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Make a progress indicator animation."
+        ],
+        "deepDive": "yoyo should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "scroll animations",
+        "slug": "scroll-animations",
+        "level": "Intermediate",
+        "summary": "Animates elements while scrolling.",
+        "purpose": "It makes section entries more fluid on long document pages.",
+        "sections": [
+          {
+            "heading": "Scroll animation",
+            "content": "It can be done with IntersectionObserver or ScrollTrigger."
+          }
+        ],
+        "syntax": "trigger on visibility",
+        "code": "gsap.from(section, { y: 24, opacity: 0 });",
+        "tips": [
+          "Keep it light enough that it doesn't compromise readability."
+        ],
+        "mistakes": [
+          "Filling every scroll movement with heavy animation."
+        ],
+        "task": "Fade-up when the titles become visible.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for scroll animations: It makes section entries more fluid on long document pages.",
+          "Set up the base structure and use this syntax as your starting point: trigger on visibility",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Fade-up when the titles become visible."
+        ],
+        "deepDive": "scroll animations should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "ScrollTrigger logic",
+        "slug": "scroll-trigger",
+        "level": "Advanced",
+        "summary": "It is animation logic based on scroll position.",
+        "purpose": "Used to start or pin the animation when the section is visible.",
+        "sections": [
+          {
+            "heading": "ScrollTrigger",
+            "content": "It is GSAP plugin. In this project, the basic logic is explained; It can be used by importing a plugin during installation."
+          }
+        ],
+        "syntax": "scrollTrigger: { trigger, start }",
+        "code": "gsap.from('.section', { opacity: 0, scrollTrigger: '.section' });",
+        "tips": [
+          "Keep the number of triggers reasonable for performance."
+        ],
+        "mistakes": [
+          "Not checking pin animations on mobile."
+        ],
+        "task": "Start animation when part of it becomes visible.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for ScrollTrigger logic: Used to start or pin the animation when the section is visible.",
+          "Set up the base structure and use this syntax as your starting point: scrollTrigger: { trigger, start }",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Start animation when part of it becomes visible."
+        ],
+        "deepDive": "ScrollTrigger logic should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Using GSAP in React",
+        "slug": "react-icinde-gsap",
+        "level": "Intermediate",
+        "summary": "It connects GSAP to React with ref and effect.",
+        "purpose": "Creates animation compatible with the component lifecycle.",
+        "sections": [
+          {
+            "heading": "React + GSAP",
+            "content": "The DOM target is taken with ref and the animation is run in effect."
+          }
+        ],
+        "syntax": "useEffect + ref",
+        "code": "const ref = useRef(null);\nuseEffect(() => { gsap.from(ref.current, { opacity: 0 }); }, []);",
+        "tips": [
+          "Use global selectors other than components carefully."
+        ],
+        "mistakes": [
+          "Calling gsap in render."
+        ],
+        "task": "Fade-up a card with a ref.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for Using GSAP in React: Creates animation compatible with the component lifecycle.",
+          "Set up the base structure and use this syntax as your starting point: useEffect + ref",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Fade-up a card with a ref."
+        ],
+        "deepDive": "Using GSAP in React should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "useGSAP",
+        "slug": "use-gsap",
+        "level": "Advanced",
+        "summary": "It is the @gsap/react hook.",
+        "purpose": "GSAP simplifies context and cleanup management.",
+        "sections": [
+          {
+            "heading": "useGSAP",
+            "content": "The @gsap/react package makes React integration safer."
+          }
+        ],
+        "syntax": "useGSAP(() => {}, { scope })",
+        "code": "useGSAP(() => { gsap.from('.card', { opacity: 0 }); }, { scope: container });",
+        "tips": [
+          "Keep the animation within the component boundary using Scope."
+        ],
+        "mistakes": [
+          "Using wide selector without giving scope."
+        ],
+        "task": "Animate the cards in the container with useGSAP.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for useGSAP: GSAP simplifies context and cleanup management.",
+          "Set up the base structure and use this syntax as your starting point: useGSAP(() => {}, { scope })",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Animate the cards in the container with useGSAP."
+        ],
+        "deepDive": "useGSAP should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "cleanup logic",
+        "slug": "cleanup-mantigi",
+        "level": "Advanced",
+        "summary": "Clears animations when removing the component.",
+        "purpose": "Prevents memory leaks and stale animation conflicts.",
+        "sections": [
+          {
+            "heading": "clean up",
+            "content": "gsap.context().revert() or useGSAP cleanup mechanism can be used."
+          }
+        ],
+        "syntax": "return () => ctx.revert()",
+        "code": "const ctx = gsap.context(() => { gsap.from('.box', { opacity: 0 }); });\nreturn () => ctx.revert();",
+        "tips": [
+          "Cleanup is important for route changes."
+        ],
+        "mistakes": [
+          "Leaving the animation alive after unmounting."
+        ],
+        "task": "Clean the animation with Effect cleanup.",
+        "prerequisites": [
+          "Install the gsap package.",
+          "Select the animation target with a class or ref.",
+          "Run the animation safely within the component lifecycle."
+        ],
+        "steps": [
+          "First define the goal for cleanup logic: Prevents memory leaks and stale animation conflicts.",
+          "Set up the base structure and use this syntax as your starting point: return () => ctx.revert()",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Clean the animation with Effect cleanup."
+        ],
+        "deepDive": "cleanup logic should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      }
+    ]
+  },
+  {
+    "category": "TailwindCSS",
+    "categorySlug": "tailwind",
+    "description": "Fast and consistent interface development with utility-first CSS.",
+    "items": [
+      {
+        "title": "What is Tailwind?",
+        "slug": "tailwind-nedir",
+        "level": "Beginner",
+        "summary": "It is a utility-first CSS framework.",
+        "purpose": "It allows you to develop fast UI without enlarging the CSS file.",
+        "sections": [
+          {
+            "heading": "logic",
+            "content": "The design is created by combining ready-made small classes."
+          }
+        ],
+        "syntax": "className='p-4 rounded bg-white'",
+        "code": "<div className=\"rounded bg-white p-6 shadow\">Kart</div>",
+        "tips": [
+          "Make repeated patterns into components."
+        ],
+        "mistakes": [
+          "Do not divide extremely long classes into components."
+        ],
+        "task": "Design a simple card component.",
+        "prerequisites": [
+          "Complete TailwindCSS setup and content paths.",
+          "Write mobile-first base classes.",
+          "Add responsive and state variants."
+        ],
+        "steps": [
+          "First define the goal for What is Tailwind?: It allows you to develop fast UI without enlarging the CSS file.",
+          "Set up the base structure and use this syntax as your starting point: className='p-4 rounded bg-white'",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Design a simple card component."
+        ],
+        "deepDive": "What is Tailwind? should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Utility-first logic",
+        "slug": "utility-first",
+        "level": "Beginner",
+        "summary": "Each class represents a single CSS decision.",
+        "purpose": "Makes design decisions visible within the markup.",
+        "sections": [
+          {
+            "heading": "utility",
+            "content": "px-4 means horizontal padding, text-lg means font size, flex layout."
+          }
+        ],
+        "syntax": "flex items-center gap-3",
+        "code": "<button className=\"flex items-center gap-2 rounded px-4 py-2\">Kaydet</button>",
+        "tips": [
+          "Write classes in logical order for readability."
+        ],
+        "mistakes": [
+          "Writing everything with arbitrary value."
+        ],
+        "task": "Create a button with an icon.",
+        "prerequisites": [
+          "Complete TailwindCSS setup and content paths.",
+          "Write mobile-first base classes.",
+          "Add responsive and state variants."
+        ],
+        "steps": [
+          "First define the goal for Utility-first logic: Makes design decisions visible within the markup.",
+          "Set up the base structure and use this syntax as your starting point: flex items-center gap-3",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Create a button with an icon."
+        ],
+        "deepDive": "Utility-first logic should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Responsive classes",
+        "slug": "responsive-classlar",
+        "level": "Beginner",
+        "summary": "Applies class according to screen size.",
+        "purpose": "Sets up mobile, tablet and desktop layouts.",
+        "sections": [
+          {
+            "heading": "Mobile-first",
+            "content": "For basic class mobile, md/lg prefixes are for larger screens."
+          }
+        ],
+        "syntax": "grid md:grid-cols-2 lg:grid-cols-4",
+        "code": "<section className=\"grid gap-4 md:grid-cols-2 lg:grid-cols-4\" />",
+        "tips": [
+          "Design mobile first."
+        ],
+        "mistakes": [
+          "Just think about desktop."
+        ],
+        "task": "Create responsive card grid.",
+        "prerequisites": [
+          "Complete TailwindCSS setup and content paths.",
+          "Write mobile-first base classes.",
+          "Add responsive and state variants."
+        ],
+        "steps": [
+          "First define the goal for Responsive classes: Sets up mobile, tablet and desktop layouts.",
+          "Set up the base structure and use this syntax as your starting point: grid md:grid-cols-2 lg:grid-cols-4",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Create responsive card grid."
+        ],
+        "deepDive": "Responsive classes should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Hover/focus classes",
+        "slug": "hover-focus-classlari",
+        "level": "Beginner",
+        "summary": "Manages interaction situations with class.",
+        "purpose": "Designs buttons, links and form feedback.",
+        "sections": [
+          {
+            "heading": "State variants",
+            "content": "Prefixes such as hover:, focus:, active: are used."
+          }
+        ],
+        "syntax": "hover:bg-primary focus:ring",
+        "code": "<button className=\"hover:bg-blue-700 focus:ring-2\">Kaydet</button>",
+        "tips": [
+          "Focus styles are important for accessibility."
+        ],
+        "mistakes": [
+          "Make keyboard focus invisible."
+        ],
+        "task": "Design an input with a focus ring.",
+        "prerequisites": [
+          "Complete TailwindCSS setup and content paths.",
+          "Write mobile-first base classes.",
+          "Add responsive and state variants."
+        ],
+        "steps": [
+          "First define the goal for Hover/focus classes: Designs buttons, links and form feedback.",
+          "Set up the base structure and use this syntax as your starting point: hover:bg-primary focus:ring",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Design an input with a focus ring."
+        ],
+        "deepDive": "Hover/focus classes should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Flex/grid usage",
+        "slug": "flex-grid-kullanimi",
+        "level": "Beginner",
+        "summary": "These are the main ways to set up layouts.",
+        "purpose": "Creates row, column and complex grid layouts.",
+        "sections": [
+          {
+            "heading": "Flex vs Grid",
+            "content": "Flex is suitable for one-dimensional layout, grid is suitable for two-dimensional layout."
+          }
+        ],
+        "syntax": "flex items-center / grid grid-cols-3",
+        "code": "<div className=\"grid gap-6 lg:grid-cols-3\">...</div>",
+        "tips": [
+          "Think grid in card lists and flex in navbars."
+        ],
+        "mistakes": [
+          "Forcing every layout with flex."
+        ],
+        "task": "Type sidebar + content layout.",
+        "prerequisites": [
+          "Complete TailwindCSS setup and content paths.",
+          "Write mobile-first base classes.",
+          "Add responsive and state variants."
+        ],
+        "steps": [
+          "First define the goal for Flex/grid usage: Creates row, column and complex grid layouts.",
+          "Set up the base structure and use this syntax as your starting point: flex items-center / grid grid-cols-3",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Type sidebar + content layout."
+        ],
+        "deepDive": "Flex/grid usage should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Dark mode logic",
+        "slug": "dark-mode-mantigi",
+        "level": "Intermediate",
+        "summary": "Handles dark theme variants.",
+        "purpose": "It establishes a color system according to user preference.",
+        "sections": [
+          {
+            "heading": "dark mode",
+            "content": "Tailwind dark variant or DaisyUI theme system can be used."
+          }
+        ],
+        "syntax": "dark:bg-slate-900",
+        "code": "<div className=\"bg-white dark:bg-slate-900\" />",
+        "tips": [
+          "Think of colors with token logic."
+        ],
+        "mistakes": [
+          "Just change the background and forget the text color."
+        ],
+        "task": "Design a light/dark compatible card.",
+        "prerequisites": [
+          "Complete TailwindCSS setup and content paths.",
+          "Write mobile-first base classes.",
+          "Add responsive and state variants."
+        ],
+        "steps": [
+          "First define the goal for Dark mode logic: It establishes a color system according to user preference.",
+          "Set up the base structure and use this syntax as your starting point: dark:bg-slate-900",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Design a light/dark compatible card."
+        ],
+        "deepDive": "Dark mode logic should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      }
+    ]
+  },
+  {
+    "category": "DaisyUI",
+    "categorySlug": "daisyui",
+    "description": "Component and theme system based on Tailwind.",
+    "items": [
+      {
+        "title": "What is DaisyUI?",
+        "slug": "daisyui-nedir",
+        "level": "Beginner",
+        "summary": "Provides component classes for Tailwind.",
+        "purpose": "It produces fast and consistent UI.",
+        "sections": [
+          {
+            "heading": "DaisyUI",
+            "content": "It speeds up Tailwind design with semantic classes such as btn, card, alert."
+          }
+        ],
+        "syntax": "className='btn btn-primary'",
+        "code": "<button className=\"btn btn-primary\">Kaydet</button>",
+        "tips": [
+          "DaisyUI + Tailwind utility can be used together."
+        ],
+        "mistakes": [
+          "Writing fixed color without using theme tokens."
+        ],
+        "task": "Create primary and outline buttons.",
+        "prerequisites": [
+          "Complete TailwindCSS setup.",
+          "Add daisyui to the Tailwind plugin list.",
+          "Check the data-theme value before using theme classes."
+        ],
+        "steps": [
+          "First define the goal for What is DaisyUI?: It produces fast and consistent UI.",
+          "Set up the base structure and use this syntax as your starting point: className='btn btn-primary'",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Create primary and outline buttons."
+        ],
+        "deepDive": "What is DaisyUI? should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Theme usage",
+        "slug": "theme-kullanimi",
+        "level": "Beginner",
+        "summary": "Persist a DaisyUI theme with React state, useEffect, and localStorage.",
+        "purpose": "Apply the selected theme instantly, preserve it after refresh, and keep every DaisyUI component on the same color system.",
+        "sections": [
+          {
+            "heading": "1. How does a DaisyUI theme work?",
+            "content": "DaisyUI reads the active theme from the data-theme attribute on the html element. With data-theme=\"dark\", classes such as btn-primary, bg-base-100, and text-base-content use the dark theme tokens."
+          },
+          {
+            "heading": "2. Read the initial theme from localStorage",
+            "content": "Use a lazy initializer instead of passing a fixed value to useState. localStorage is then read only during the first render. Fall back to light when there is no saved selection."
+          },
+          {
+            "heading": "3. Update data-theme and localStorage with useEffect",
+            "content": "Whenever theme state changes, the effect writes data-theme to document.documentElement and saves the value in localStorage. Because theme is in the dependency array, the effect runs only when the theme changes."
+          },
+          {
+            "heading": "4. Build the theme selector UI",
+            "content": "Write the selected value to state with setTheme. React renders again, then the effect synchronizes the new theme with the DOM and localStorage."
+          },
+          {
+            "heading": "5. Prevent a flash on first load",
+            "content": "In production, run a tiny theme script in head before the React bundle. This prevents a saved dark theme from briefly displaying the light theme first."
+          }
+        ],
+        "syntax": "const [theme, setTheme] = useState(() => localStorage.getItem('frontendlab-theme') || 'light');",
+        "code": "import { useEffect, useState } from 'react';\n\nconst themes = ['light', 'dark', 'cupcake', 'forest'];\n\nexport function ThemeSelector() {\n  const [theme, setTheme] = useState(() =>\n    localStorage.getItem('frontendlab-theme') || 'light'\n  );\n\n  useEffect(() => {\n    document.documentElement.setAttribute('data-theme', theme);\n    localStorage.setItem('frontendlab-theme', theme);\n  }, [theme]);\n\n  return (\n    <select\n      className=\"select select-bordered\"\n      value={theme}\n      onChange={(event) => setTheme(event.target.value)}\n    >\n      {themes.map((item) => (\n        <option key={item} value={item}>{item}</option>\n      ))}\n    </select>\n  );\n}",
+        "tips": [
+          "Save your theme selection to localStorage."
+        ],
+        "mistakes": [
+          "Not checking the contrast when the theme changes."
+        ],
+        "task": "Convert the selector to buttons, detect prefers-color-scheme, and add a “system” option.",
+        "prerequisites": [
+          "Add the daisyui plugin in tailwind.config.js.",
+          "Define the themes you use in the daisyui.themes list.",
+          "Make sure the component runs in a browser environment."
+        ],
+        "steps": [
+          "Configure the DaisyUI plugin and theme list.",
+          "Read the saved theme with a useState lazy initializer.",
+          "Update the data-theme attribute inside useEffect.",
+          "Save the theme to localStorage in the same effect.",
+          "Call setTheme from the select onChange handler.",
+          "Refresh the page and verify that the selection persists.",
+          "Check every DaisyUI component during dark/light transitions."
+        ],
+        "deepDive": "State stores the active theme for React; data-theme is the DOM value read by DaisyUI; localStorage is the persistent layer that survives browser restarts. useEffect keeps these three layers synchronized. No cleanup is needed because the effect creates no timer or event listener.",
+        "checklist": [
+          "The initial theme comes from localStorage.",
+          "data-theme is written to the html element.",
+          "The selection survives a refresh.",
+          "There is a light fallback for missing values.",
+          "Buttons, cards, inputs, and text contrast were checked in every theme."
+        ]
+      },
+      {
+        "title": "Button",
+        "slug": "button",
+        "level": "Beginner",
+        "summary": "It offers ready-made button styles.",
+        "purpose": "Creates CTA and action buttons.",
+        "sections": [
+          {
+            "heading": "Button",
+            "content": "btn class gives the basic button style."
+          }
+        ],
+        "syntax": "btn btn-primary",
+        "code": "<button className=\"btn btn-primary btn-sm\">Başla</button>",
+        "tips": [
+          "Write button texts action-oriented."
+        ],
+        "mistakes": [
+          "Using too many primary buttons of equal importance."
+        ],
+        "task": "Create save and cancel buttons.",
+        "prerequisites": [
+          "Complete TailwindCSS setup.",
+          "Add daisyui to the Tailwind plugin list.",
+          "Check the data-theme value before using theme classes."
+        ],
+        "steps": [
+          "First define the goal for Button: Creates CTA and action buttons.",
+          "Set up the base structure and use this syntax as your starting point: btn btn-primary",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Create save and cancel buttons."
+        ],
+        "deepDive": "Button should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "card",
+        "slug": "card",
+        "level": "Beginner",
+        "summary": "Creates content boxes.",
+        "purpose": "Used for topic, feature and product cards.",
+        "sections": [
+          {
+            "heading": "card",
+            "content": "Quick structure can be established with card, card-body, card-title classes."
+          }
+        ],
+        "syntax": "card bg-base-100 shadow",
+        "code": "<div className=\"card bg-base-100 shadow\"><div className=\"card-body\">Kart</div></div>",
+        "tips": [
+          "Keep card contents scannable."
+        ],
+        "mistakes": [
+          "Creating visual chaos by using cards within cards."
+        ],
+        "task": "Design a TopicCard component.",
+        "prerequisites": [
+          "Complete TailwindCSS setup.",
+          "Add daisyui to the Tailwind plugin list.",
+          "Check the data-theme value before using theme classes."
+        ],
+        "steps": [
+          "First define the goal for card: Used for topic, feature and product cards.",
+          "Set up the base structure and use this syntax as your starting point: card bg-base-100 shadow",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Design a TopicCard component."
+        ],
+        "deepDive": "card should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Navbar",
+        "slug": "navbar",
+        "level": "Beginner",
+        "summary": "Creates top navigation.",
+        "purpose": "It carries logo, menu, search and theme control.",
+        "sections": [
+          {
+            "heading": "Navbar",
+            "content": "Provides navbar-start, navbar-center and navbar-end fields."
+          }
+        ],
+        "syntax": "navbar",
+        "code": "<div className=\"navbar bg-base-100\"><div className=\"navbar-start\">Logo</div></div>",
+        "tips": [
+          "Consider mobile and desktop areas separately."
+        ],
+        "mistakes": [
+          "Leaving overflowing nav links on mobile."
+        ],
+        "task": "Create responsive navbar.",
+        "prerequisites": [
+          "Complete TailwindCSS setup.",
+          "Add daisyui to the Tailwind plugin list.",
+          "Check the data-theme value before using theme classes."
+        ],
+        "steps": [
+          "First define the goal for Navbar: It carries logo, menu, search and theme control.",
+          "Set up the base structure and use this syntax as your starting point: navbar",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Create responsive navbar."
+        ],
+        "deepDive": "Navbar should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "drawer",
+        "slug": "drawer",
+        "level": "Intermediate",
+        "summary": "Provides mobile sidebar structure.",
+        "purpose": "It shows the menu as a pop-up panel on the small screen.",
+        "sections": [
+          {
+            "heading": "drawer",
+            "content": "drawer class can be controlled with checkbox or state."
+          }
+        ],
+        "syntax": "drawer drawer-mobile",
+        "code": "<div className=\"drawer\"><input className=\"drawer-toggle\" /></div>",
+        "tips": [
+          "Check focus and scroll behavior when the drawer closes."
+        ],
+        "mistakes": [
+          "Not putting a shutdown action on mobile."
+        ],
+        "task": "Design a sidebar drawer.",
+        "prerequisites": [
+          "Complete TailwindCSS setup.",
+          "Add daisyui to the Tailwind plugin list.",
+          "Check the data-theme value before using theme classes."
+        ],
+        "steps": [
+          "First define the goal for drawer: It shows the menu as a pop-up panel on the small screen.",
+          "Set up the base structure and use this syntax as your starting point: drawer drawer-mobile",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Design a sidebar drawer."
+        ],
+        "deepDive": "drawer should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "alert",
+        "slug": "alert",
+        "level": "Beginner",
+        "summary": "Creates information and warning boxes.",
+        "purpose": "It gives a status message to the user.",
+        "sections": [
+          {
+            "heading": "alert",
+            "content": "There are variants such as alert-info, alert-warning."
+          }
+        ],
+        "syntax": "alert alert-info",
+        "code": "<div className=\"alert alert-warning\">Dikkat</div>",
+        "tips": [
+          "Write messages short and clear."
+        ],
+        "mistakes": [
+          "Alerting everything and lowering the importance level."
+        ],
+        "task": "Create tip and warning alerts.",
+        "prerequisites": [
+          "Complete TailwindCSS setup.",
+          "Add daisyui to the Tailwind plugin list.",
+          "Check the data-theme value before using theme classes."
+        ],
+        "steps": [
+          "First define the goal for alert: It gives a status message to the user.",
+          "Set up the base structure and use this syntax as your starting point: alert alert-info",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Create tip and warning alerts."
+        ],
+        "deepDive": "alert should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "drop down",
+        "slug": "dropdown",
+        "level": "Beginner",
+        "summary": "Creates a pop-up menu.",
+        "purpose": "It is used for theme selection or action lists.",
+        "sections": [
+          {
+            "heading": "drop down",
+            "content": "With dropdown-content, the menu content is shown."
+          }
+        ],
+        "syntax": "dropdown",
+        "code": "<div className=\"dropdown\"><button>Temalar</button><ul className=\"dropdown-content menu\"></ul></div>",
+        "tips": [
+          "Keep menu width constant."
+        ],
+        "mistakes": [
+          "Leaving Dropdown inaccessible via keyboard."
+        ],
+        "task": "Create theme dropdown.",
+        "prerequisites": [
+          "Complete TailwindCSS setup.",
+          "Add daisyui to the Tailwind plugin list.",
+          "Check the data-theme value before using theme classes."
+        ],
+        "steps": [
+          "First define the goal for drop down: It is used for theme selection or action lists.",
+          "Set up the base structure and use this syntax as your starting point: dropdown",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Create theme dropdown."
+        ],
+        "deepDive": "drop down should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "modal",
+        "slug": "modal",
+        "level": "Intermediate",
+        "summary": "Provides focused dialog window.",
+        "purpose": "It is used for approval, form or detail display.",
+        "sections": [
+          {
+            "heading": "modal",
+            "content": "It is done with modal and modal-box classes."
+          }
+        ],
+        "syntax": "modal modal-open",
+        "code": "<div className=\"modal modal-open\"><div className=\"modal-box\">İçerik</div></div>",
+        "tips": [
+          "There should always be a way to close the modal."
+        ],
+        "mistakes": [
+          "Compressing long pages into modal."
+        ],
+        "task": "Design an approval modal.",
+        "prerequisites": [
+          "Complete TailwindCSS setup.",
+          "Add daisyui to the Tailwind plugin list.",
+          "Check the data-theme value before using theme classes."
+        ],
+        "steps": [
+          "First define the goal for modal: It is used for approval, form or detail display.",
+          "Set up the base structure and use this syntax as your starting point: modal modal-open",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Design an approval modal."
+        ],
+        "deepDive": "modal should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      },
+      {
+        "title": "Tabs",
+        "slug": "tabs",
+        "level": "Intermediate",
+        "summary": "Creates tabbed content.",
+        "purpose": "Separates different views within the same context.",
+        "sections": [
+          {
+            "heading": "Tabs",
+            "content": "Tabs are established with tabs and tab classes."
+          }
+        ],
+        "syntax": "tabs tabs-boxed",
+        "code": "<div className=\"tabs\"><button className=\"tab tab-active\">Önizleme</button></div>",
+        "tips": [
+          "Content between tabs must be related."
+        ],
+        "mistakes": [
+          "Using unnecessary tabs instead of navigation."
+        ],
+        "task": "Create code/preview tab.",
+        "prerequisites": [
+          "Complete TailwindCSS setup.",
+          "Add daisyui to the Tailwind plugin list.",
+          "Check the data-theme value before using theme classes."
+        ],
+        "steps": [
+          "First define the goal for Tabs: Separates different views within the same context.",
+          "Set up the base structure and use this syntax as your starting point: tabs tabs-boxed",
+          "Run the example unchanged, then modify one value and observe the result.",
+          "Verify the behavior with the browser console, React DevTools, or the relevant development tool.",
+          "Finally complete the mini task on your own: Create code/preview tab."
+        ],
+        "deepDive": "Tabs should be learned by tracking where data comes from, when it changes, and how it affects the interface—not by memorizing syntax. Run the smallest version first, identify each line's responsibility, and then test possible failure cases.",
+        "checklist": [
+          "Imports and setup are correct.",
+          "The example runs without errors.",
+          "The UI updates as expected when the value changes.",
+          "Refresh, empty data, and rapid interaction cases were tested."
+        ]
+      }
+    ]
+  }
+]

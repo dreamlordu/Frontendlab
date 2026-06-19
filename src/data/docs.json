@@ -1,0 +1,2293 @@
+[
+  {
+    "category": "React Hooks",
+    "categorySlug": "react-hooks",
+    "description": "React hooklarını sıfırdan ileri seviyeye anlatır.",
+    "items": [
+      {
+        "title": "useState",
+        "slug": "use-state",
+        "level": "Başlangıç",
+        "summary": "Component içinde değişen veriyi tutmak için kullanılır.",
+        "purpose": "Buton tıklaması, input değeri, modal açık/kapalı durumu, aktif sekme ve sayaç gibi UI durumlarını yönetir.",
+        "sections": [
+          {
+            "heading": "useState nedir?",
+            "content": "useState, function component içinde state oluşturmanı sağlar. State değiştiğinde React componenti yeniden render eder ve ekrandaki veri güncellenir."
+          },
+          {
+            "heading": "Ne zaman kullanılır?",
+            "content": "Kullanıcının yaptığı etkileşim sonucunda ekranda değişmesi gereken lokal bilgiler için kullanılır. Global uygulama verisi için Redux veya Context daha uygun olabilir."
+          },
+          {
+            "heading": "Profesyonel yaklaşım",
+            "content": "State'i mümkün olduğunca componentin ihtiyaç duyduğu en yakın yerde tut. Gereksiz global state uygulamayı karmaşıklaştırır."
+          }
+        ],
+        "syntax": "const [value, setValue] = useState(initialValue);",
+        "code": "import { useState } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n\n  return (\n    <button onClick={() => setCount((current) => current + 1)}>\n      Sayı: {count}\n    </button>\n  );\n}\n\nexport default Counter;",
+        "tips": [
+          "State direkt değiştirilmez, setter fonksiyonu kullanılır.",
+          "Önceki değere bağlı güncellemede functional update kullanmak daha güvenlidir.",
+          "State'i minimal tut; hesaplanabilen değerleri state'e koyma."
+        ],
+        "mistakes": [
+          "count = count + 1 yazmak yanlıştır.",
+          "Render sırasında sürekli setState çağırmak sonsuz render döngüsü üretir.",
+          "Birbiriyle ilişkili çok fazla state'i ayrı ayrı yönetmek karmaşaya yol açabilir."
+        ],
+        "task": "Artır, azalt ve sıfırla butonları olan bir sayaç componenti yaz.",
+        "prerequisites": [
+          "React projesini çalıştır.",
+          "İlgili hooku React paketinden import et.",
+          "Örneği küçük bir component içinde uygula."
+        ],
+        "steps": [
+          "useState için önce kullanım hedefini belirle: Buton tıklaması, input değeri, modal açık/kapalı durumu, aktif sekme ve sayaç gibi UI durumlarını yönetir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: const [value, setValue] = useState(initialValue);",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Artır, azalt ve sıfırla butonları olan bir sayaç componenti yaz."
+        ],
+        "deepDive": "useState, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useEffect",
+        "slug": "use-effect",
+        "level": "Başlangıç",
+        "summary": "Component render sonrası yan etkileri çalıştırır.",
+        "purpose": "API isteği, document title güncelleme, event listener bağlama ve timer oluşturma gibi render dışı işleri yönetir.",
+        "sections": [
+          {
+            "heading": "useEffect nedir?",
+            "content": "useEffect, component ekrana çizildikten sonra çalışan bir hooktur. React'in render sürecinden sonra yan etkileri güvenli şekilde çalıştırmanı sağlar."
+          },
+          {
+            "heading": "Dependency array",
+            "content": "İkinci parametre olan dependency array, effect'in hangi değerler değişince tekrar çalışacağını belirler."
+          },
+          {
+            "heading": "Cleanup",
+            "content": "Event listener, interval veya subscription kullanıyorsan effect içinden cleanup fonksiyonu döndürmelisin."
+          }
+        ],
+        "syntax": "useEffect(() => { /* effect */ return () => {}; }, [deps]);",
+        "code": "import { useEffect, useState } from 'react';\n\nfunction Clock() {\n  const [time, setTime] = useState(new Date());\n\n  useEffect(() => {\n    const id = setInterval(() => setTime(new Date()), 1000);\n    return () => clearInterval(id);\n  }, []);\n\n  return <time>{time.toLocaleTimeString('tr-TR')}</time>;\n}",
+        "tips": [
+          "Effect içine yazdığın değişkenleri dependency array'e ekle.",
+          "Cleanup yazmak memory leak riskini azaltır.",
+          "Veri türetmek için effect yerine normal değişken veya useMemo kullanmayı düşün."
+        ],
+        "mistakes": [
+          "Boş dependency array unutulursa effect her renderda çalışabilir.",
+          "Cleanup yapılmayan interval arka planda çalışmaya devam eder.",
+          "Effect içinde gereksiz state set etmek ekstra render üretir."
+        ],
+        "task": "Sayfa başlığını inputa yazılan değerle güncelleyen component yaz.",
+        "prerequisites": [
+          "React projesini çalıştır.",
+          "İlgili hooku React paketinden import et.",
+          "Örneği küçük bir component içinde uygula."
+        ],
+        "steps": [
+          "useEffect için önce kullanım hedefini belirle: API isteği, document title güncelleme, event listener bağlama ve timer oluşturma gibi render dışı işleri yönetir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: useEffect(() => { /* effect */ return () => {}; }, [deps]);",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Sayfa başlığını inputa yazılan değerle güncelleyen component yaz."
+        ],
+        "deepDive": "useEffect, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useRef",
+        "slug": "use-ref",
+        "level": "Başlangıç",
+        "summary": "Render tetiklemeden değer veya DOM referansı saklar.",
+        "purpose": "Input focuslama, önceki değeri tutma, timer id saklama ve GSAP hedefi belirtme gibi durumlarda kullanılır.",
+        "sections": [
+          {
+            "heading": "useRef nedir?",
+            "content": "useRef mutable bir object döndürür. current alanı değiştirildiğinde component yeniden render olmaz."
+          },
+          {
+            "heading": "DOM referansı",
+            "content": "Bir elemente ref bağlayarak doğrudan DOM node'una erişebilirsin. Bu GSAP animasyonlarında sık kullanılır."
+          }
+        ],
+        "syntax": "const elementRef = useRef(null);",
+        "code": "import { useRef } from 'react';\n\nfunction FocusInput() {\n  const inputRef = useRef(null);\n\n  return (\n    <>\n      <input ref={inputRef} />\n      <button onClick={() => inputRef.current.focus()}>Odakla</button>\n    </>\n  );\n}",
+        "tips": [
+          "UI'da görünmesi gereken veriyi ref yerine state'te tut.",
+          "Ref, renderlar arasında değer saklamak için kullanışlıdır."
+        ],
+        "mistakes": [
+          "ref.current değişince ekrandaki değerin otomatik güncelleneceğini sanmak.",
+          "Her veriyi ref ile saklayıp React state modelinden kaçmak."
+        ],
+        "task": "Butona basınca inputa focus atan küçük bir arama componenti yaz.",
+        "prerequisites": [
+          "React projesini çalıştır.",
+          "İlgili hooku React paketinden import et.",
+          "Örneği küçük bir component içinde uygula."
+        ],
+        "steps": [
+          "useRef için önce kullanım hedefini belirle: Input focuslama, önceki değeri tutma, timer id saklama ve GSAP hedefi belirtme gibi durumlarda kullanılır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: const elementRef = useRef(null);",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Butona basınca inputa focus atan küçük bir arama componenti yaz."
+        ],
+        "deepDive": "useRef, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useMemo",
+        "slug": "use-memo",
+        "level": "Orta",
+        "summary": "Pahalı hesaplamaları cachelemek için kullanılır.",
+        "purpose": "Büyük listelerde filtreleme, sıralama veya karmaşık hesaplama yaparken gereksiz tekrarları azaltır.",
+        "sections": [
+          {
+            "heading": "useMemo nedir?",
+            "content": "useMemo, dependency değerleri değişmediği sürece hesaplanan sonucu yeniden kullanır."
+          },
+          {
+            "heading": "Ne zaman gerekli?",
+            "content": "Her küçük işlem için kullanılmaz. Gerçek performans maliyeti olan hesaplamalarda anlamlıdır."
+          }
+        ],
+        "syntax": "const value = useMemo(() => expensiveCalculation(data), [data]);",
+        "code": "const filteredProducts = useMemo(() => {\n  return products.filter((product) => product.title.includes(search));\n}, [products, search]);",
+        "tips": [
+          "Önce kodu sade yaz, performans problemi varsa useMemo ekle.",
+          "Dependency array'i doğru tutmak cache'in doğru çalışmasını sağlar."
+        ],
+        "mistakes": [
+          "Her değişkene useMemo sarmak kodu gereksiz karmaşık yapar.",
+          "Eksik dependency eski veri gösterir."
+        ],
+        "task": "Bir ürün listesini arama kelimesine göre useMemo ile filtrele.",
+        "prerequisites": [
+          "React projesini çalıştır.",
+          "İlgili hooku React paketinden import et.",
+          "Örneği küçük bir component içinde uygula."
+        ],
+        "steps": [
+          "useMemo için önce kullanım hedefini belirle: Büyük listelerde filtreleme, sıralama veya karmaşık hesaplama yaparken gereksiz tekrarları azaltır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: const value = useMemo(() => expensiveCalculation(data), [data]);",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Bir ürün listesini arama kelimesine göre useMemo ile filtrele."
+        ],
+        "deepDive": "useMemo, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useCallback",
+        "slug": "use-callback",
+        "level": "Orta",
+        "summary": "Fonksiyon referansını cachelemek için kullanılır.",
+        "purpose": "Memoize edilmiş child componentlere props olarak fonksiyon geçerken gereksiz renderları azaltır.",
+        "sections": [
+          {
+            "heading": "useCallback nedir?",
+            "content": "useCallback, dependency değişmediği sürece aynı fonksiyon referansını döndürür."
+          },
+          {
+            "heading": "React.memo ile ilişkisi",
+            "content": "Child component React.memo ile sarılıysa fonksiyon referansı değişimi yeniden rendera sebep olabilir."
+          }
+        ],
+        "syntax": "const handleClick = useCallback(() => {}, [deps]);",
+        "code": "const handleSelect = useCallback((id) => {\n  setSelectedId(id);\n}, []);",
+        "tips": [
+          "Ölçmeden aşırı kullanma.",
+          "Dependency listesinde kullandığın değerleri eksiksiz yaz."
+        ],
+        "mistakes": [
+          "useCallback performansı her zaman artırır sanmak.",
+          "Eksik dependency nedeniyle eski closure kullanmak."
+        ],
+        "task": "Liste item seçimini useCallback ile yöneten örnek oluştur.",
+        "prerequisites": [
+          "React projesini çalıştır.",
+          "İlgili hooku React paketinden import et.",
+          "Örneği küçük bir component içinde uygula."
+        ],
+        "steps": [
+          "useCallback için önce kullanım hedefini belirle: Memoize edilmiş child componentlere props olarak fonksiyon geçerken gereksiz renderları azaltır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: const handleClick = useCallback(() => {}, [deps]);",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Liste item seçimini useCallback ile yöneten örnek oluştur."
+        ],
+        "deepDive": "useCallback, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useContext",
+        "slug": "use-context",
+        "level": "Orta",
+        "summary": "Props drilling olmadan context verisine erişir.",
+        "purpose": "Tema, dil, auth kullanıcısı gibi birçok componentin ihtiyaç duyduğu verileri paylaşmak için kullanılır.",
+        "sections": [
+          {
+            "heading": "useContext nedir?",
+            "content": "Context Provider tarafından verilen değeri component içinde okumayı sağlar."
+          },
+          {
+            "heading": "Redux yerine geçer mi?",
+            "content": "Basit global veri için uygundur; karmaşık state, async akış ve devtools ihtiyacında Redux daha güçlüdür."
+          }
+        ],
+        "syntax": "const value = useContext(MyContext);",
+        "code": "const ThemeContext = createContext('light');\nconst theme = useContext(ThemeContext);",
+        "tips": [
+          "Context değerini sık değişen büyük objeler yapma.",
+          "Provider sınırını ihtiyaç duyulan alanla sınırlı tut."
+        ],
+        "mistakes": [
+          "Tüm uygulama state'ini tek context içine koymak.",
+          "Provider olmadan context okumaya çalışmak."
+        ],
+        "task": "Tema adını context ile gösteren component yaz.",
+        "prerequisites": [
+          "React projesini çalıştır.",
+          "İlgili hooku React paketinden import et.",
+          "Örneği küçük bir component içinde uygula."
+        ],
+        "steps": [
+          "useContext için önce kullanım hedefini belirle: Tema, dil, auth kullanıcısı gibi birçok componentin ihtiyaç duyduğu verileri paylaşmak için kullanılır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: const value = useContext(MyContext);",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Tema adını context ile gösteren component yaz."
+        ],
+        "deepDive": "useContext, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useReducer",
+        "slug": "use-reducer",
+        "level": "İleri",
+        "summary": "Karmaşık local state'i reducer mantığıyla yönetir.",
+        "purpose": "Birden fazla state geçişi olan formlar, stepperlar ve local workflowlar için düzenli state yönetimi sağlar.",
+        "sections": [
+          {
+            "heading": "useReducer nedir?",
+            "content": "State güncellemelerini action ve reducer fonksiyonu ile yönetir."
+          },
+          {
+            "heading": "Ne zaman seçilir?",
+            "content": "State geçişleri çok dallanıyorsa useState yerine useReducer daha okunabilir olur."
+          }
+        ],
+        "syntax": "const [state, dispatch] = useReducer(reducer, initialState);",
+        "code": "function reducer(state, action) {\n  switch (action.type) {\n    case 'increment': return { count: state.count + 1 };\n    default: return state;\n  }\n}",
+        "tips": [
+          "Reducer saf fonksiyon olmalıdır.",
+          "Action isimlerini anlamlı seç."
+        ],
+        "mistakes": [
+          "Reducer içinde API çağrısı yapmak.",
+          "State'i mutate etmek."
+        ],
+        "task": "Artır/azalt/sıfırla actionları olan reducer yaz.",
+        "prerequisites": [
+          "React projesini çalıştır.",
+          "İlgili hooku React paketinden import et.",
+          "Örneği küçük bir component içinde uygula."
+        ],
+        "steps": [
+          "useReducer için önce kullanım hedefini belirle: Birden fazla state geçişi olan formlar, stepperlar ve local workflowlar için düzenli state yönetimi sağlar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: const [state, dispatch] = useReducer(reducer, initialState);",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Artır/azalt/sıfırla actionları olan reducer yaz."
+        ],
+        "deepDive": "useReducer, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Custom Hook",
+        "slug": "custom-hooks",
+        "level": "İleri",
+        "summary": "Tekrar eden hook mantığını fonksiyona çıkarır.",
+        "purpose": "Arama, localStorage, fetch, medya sorgusu veya animasyon gibi tekrar eden davranışları paylaşılabilir hale getirir.",
+        "sections": [
+          {
+            "heading": "Custom Hook nedir?",
+            "content": "İsmi use ile başlayan ve içinde başka hooklar kullanılabilen JavaScript fonksiyonudur."
+          },
+          {
+            "heading": "Neden kullanılır?",
+            "content": "Componentleri sade tutar ve davranışı tekrar kullanılabilir hale getirir."
+          }
+        ],
+        "syntax": "function useSomething() { return value; }",
+        "code": "function useLocalStorage(key, initialValue) {\n  const [value, setValue] = useState(() => localStorage.getItem(key) || initialValue);\n  return [value, setValue];\n}",
+        "tips": [
+          "Hook kurallarına uymalıdır.",
+          "Dönen değerleri anlaşılır isimlendir."
+        ],
+        "mistakes": [
+          "Hook'u koşul içinde çağırmak.",
+          "Custom hook içinde component render etmeye çalışmak."
+        ],
+        "task": "useWindowWidth adında ekran genişliğini döndüren hook yaz.",
+        "prerequisites": [
+          "React projesini çalıştır.",
+          "İlgili hooku React paketinden import et.",
+          "Örneği küçük bir component içinde uygula."
+        ],
+        "steps": [
+          "Custom Hook için önce kullanım hedefini belirle: Arama, localStorage, fetch, medya sorgusu veya animasyon gibi tekrar eden davranışları paylaşılabilir hale getirir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: function useSomething() { return value; }",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: useWindowWidth adında ekran genişliğini döndüren hook yaz."
+        ],
+        "deepDive": "Custom Hook, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useId",
+        "slug": "use-id",
+        "level": "Orta",
+        "summary": "Erişilebilir form elemanları için benzersiz id üretir.",
+        "purpose": "Label ve input eşleştirmelerinde çakışmayan id değerleri üretir.",
+        "sections": [
+          {
+            "heading": "useId nedir?",
+            "content": "React tarafından stabil ve benzersiz id üretmek için kullanılan hooktur."
+          }
+        ],
+        "syntax": "const id = useId();",
+        "code": "const emailId = useId();\n<label htmlFor={emailId}>Email</label>\n<input id={emailId} />",
+        "tips": [
+          "Liste key'i üretmek için useId kullanma.",
+          "Form erişilebilirliğinde çok kullanışlıdır."
+        ],
+        "mistakes": [
+          "Array map key için useId kullanmak.",
+          "Label htmlFor ile input id eşlemesini unutmak."
+        ],
+        "task": "Label-input eşleşmesi olan bir form alanı yaz.",
+        "prerequisites": [
+          "React projesini çalıştır.",
+          "İlgili hooku React paketinden import et.",
+          "Örneği küçük bir component içinde uygula."
+        ],
+        "steps": [
+          "useId için önce kullanım hedefini belirle: Label ve input eşleştirmelerinde çakışmayan id değerleri üretir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: const id = useId();",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Label-input eşleşmesi olan bir form alanı yaz."
+        ],
+        "deepDive": "useId, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useLayoutEffect",
+        "slug": "use-layout-effect",
+        "level": "İleri",
+        "summary": "Paint öncesi senkron effect çalıştırır.",
+        "purpose": "DOM ölçümü ve layout düzeltmesi gereken özel durumlarda kullanılır.",
+        "sections": [
+          {
+            "heading": "useLayoutEffect nedir?",
+            "content": "Tarayıcı boyamadan önce çalışan effect türüdür. Yanlış kullanılırsa performansı etkileyebilir."
+          }
+        ],
+        "syntax": "useLayoutEffect(() => {}, []);",
+        "code": "useLayoutEffect(() => {\n  const width = boxRef.current.getBoundingClientRect().width;\n  setWidth(width);\n}, []);",
+        "tips": [
+          "Çoğu durumda useEffect yeterlidir.",
+          "Ölçüm ve görsel sıçrama önleme senaryolarında düşün."
+        ],
+        "mistakes": [
+          "Her effect yerine useLayoutEffect kullanmak.",
+          "Ağır işlemlerle paint'i geciktirmek."
+        ],
+        "task": "Bir kutunun genişliğini ölçüp ekrana yazdır.",
+        "prerequisites": [
+          "React projesini çalıştır.",
+          "İlgili hooku React paketinden import et.",
+          "Örneği küçük bir component içinde uygula."
+        ],
+        "steps": [
+          "useLayoutEffect için önce kullanım hedefini belirle: DOM ölçümü ve layout düzeltmesi gereken özel durumlarda kullanılır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: useLayoutEffect(() => {}, []);",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Bir kutunun genişliğini ölçüp ekrana yazdır."
+        ],
+        "deepDive": "useLayoutEffect, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Redux",
+    "categorySlug": "redux",
+    "description": "Redux Toolkit ile modern global state yönetimi.",
+    "items": [
+      {
+        "title": "Redux nedir?",
+        "slug": "redux-nedir",
+        "level": "Başlangıç",
+        "summary": "Uygulama genelindeki state'i merkezi yönetir.",
+        "purpose": "Birçok componentin paylaştığı verileri düzenli tutar.",
+        "sections": [
+          {
+            "heading": "Redux mantığı",
+            "content": "Redux, state'i store içinde tutar ve değişiklikleri action/reducer akışıyla yönetir."
+          }
+        ],
+        "syntax": "store -> action -> reducer -> new state",
+        "code": "dispatch(addTodo('Redux öğren'))",
+        "tips": [
+          "Her state global olmak zorunda değildir."
+        ],
+        "mistakes": [
+          "Küçük lokal state'i Redux'a taşımak."
+        ],
+        "task": "Redux ile favori konu listesi tasarla.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "Redux nedir? için önce kullanım hedefini belirle: Birçok componentin paylaştığı verileri düzenli tutar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: store -> action -> reducer -> new state",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Redux ile favori konu listesi tasarla."
+        ],
+        "deepDive": "Redux nedir?, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Store nedir?",
+        "slug": "store",
+        "level": "Başlangıç",
+        "summary": "Redux state ağacını tutan merkezdir.",
+        "purpose": "Slice reducerlarını birleştirir.",
+        "sections": [
+          {
+            "heading": "Store görevi",
+            "content": "configureStore ile oluşturulur ve Provider ile React'e verilir."
+          }
+        ],
+        "syntax": "configureStore({ reducer: {} })",
+        "code": "export const store = configureStore({ reducer: { ui: uiReducer } });",
+        "tips": [
+          "Store tek yerde oluşturulur."
+        ],
+        "mistakes": [
+          "Her componentte store oluşturmak."
+        ],
+        "task": "theme ve ui slice'larını store'a ekle.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "Store nedir? için önce kullanım hedefini belirle: Slice reducerlarını birleştirir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: configureStore({ reducer: {} })",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: theme ve ui slice'larını store'a ekle."
+        ],
+        "deepDive": "Store nedir?, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Slice nedir?",
+        "slug": "slice",
+        "level": "Başlangıç",
+        "summary": "State, reducer ve actionları bir arada tanımlar.",
+        "purpose": "Redux kodunu sadeleştirir.",
+        "sections": [
+          {
+            "heading": "createSlice",
+            "content": "Redux Toolkit'in en kullanışlı API'larından biridir."
+          }
+        ],
+        "syntax": "createSlice({ name, initialState, reducers })",
+        "code": "const uiSlice = createSlice({ name: 'ui', initialState, reducers: { toggle() {} } });",
+        "tips": [
+          "Slice isimlerini domain bazlı seç."
+        ],
+        "mistakes": [
+          "Tüm state'i tek slice içine doldurmak."
+        ],
+        "task": "sidebar açık/kapalı state'i için slice yaz.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "Slice nedir? için önce kullanım hedefini belirle: Redux kodunu sadeleştirir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: createSlice({ name, initialState, reducers })",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: sidebar açık/kapalı state'i için slice yaz."
+        ],
+        "deepDive": "Slice nedir?, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Reducer nedir?",
+        "slug": "reducer",
+        "level": "Başlangıç",
+        "summary": "State'i actiona göre güncelleyen fonksiyondur.",
+        "purpose": "State geçişlerini tahmin edilebilir yapar.",
+        "sections": [
+          {
+            "heading": "Reducer kuralı",
+            "content": "Aynı input aynı output üretmelidir."
+          }
+        ],
+        "syntax": "(state, action) => newState",
+        "code": "toggleSidebar(state) { state.open = !state.open; }",
+        "tips": [
+          "Toolkit içinde Immer sayesinde mutasyon gibi yazabilirsin."
+        ],
+        "mistakes": [
+          "Reducer içinde async işlem yapmak."
+        ],
+        "task": "searchTerm güncelleyen reducer yaz.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "Reducer nedir? için önce kullanım hedefini belirle: State geçişlerini tahmin edilebilir yapar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: (state, action) => newState",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: searchTerm güncelleyen reducer yaz."
+        ],
+        "deepDive": "Reducer nedir?, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Action nedir?",
+        "slug": "action",
+        "level": "Başlangıç",
+        "summary": "State değişikliği niyetini anlatan objedir.",
+        "purpose": "Reducer'a ne yapılacağını bildirir.",
+        "sections": [
+          {
+            "heading": "Action payload",
+            "content": "Payload, reducer için gerekli ek veriyi taşır."
+          }
+        ],
+        "syntax": "{ type, payload }",
+        "code": "dispatch(setSearchTerm('useState'))",
+        "tips": [
+          "Action isimleri davranışı anlatmalı."
+        ],
+        "mistakes": [
+          "Belirsiz action isimleri kullanmak."
+        ],
+        "task": "setActiveCategory actionı dispatch et.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "Action nedir? için önce kullanım hedefini belirle: Reducer'a ne yapılacağını bildirir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: { type, payload }",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: setActiveCategory actionı dispatch et."
+        ],
+        "deepDive": "Action nedir?, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useSelector",
+        "slug": "use-selector",
+        "level": "Başlangıç",
+        "summary": "Redux state'inden veri okur.",
+        "purpose": "Componentin ihtiyaç duyduğu global state parçasını seçer.",
+        "sections": [
+          {
+            "heading": "Selector mantığı",
+            "content": "State ağacından sadece gereken alanı almak render performansı için önemlidir."
+          }
+        ],
+        "syntax": "const value = useSelector(selector)",
+        "code": "const theme = useSelector((state) => state.theme.activeTheme);",
+        "tips": [
+          "Selectorları dışarıda tanımlamak tekrar kullanımı artırır."
+        ],
+        "mistakes": [
+          "Gereğinden büyük state objesi seçmek."
+        ],
+        "task": "Favori konuları useSelector ile listele.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "useSelector için önce kullanım hedefini belirle: Componentin ihtiyaç duyduğu global state parçasını seçer.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: const value = useSelector(selector)",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Favori konuları useSelector ile listele."
+        ],
+        "deepDive": "useSelector, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useDispatch",
+        "slug": "use-dispatch",
+        "level": "Başlangıç",
+        "summary": "Action göndermek için kullanılır.",
+        "purpose": "Kullanıcı etkileşimlerini Redux state değişimine bağlar.",
+        "sections": [
+          {
+            "heading": "Dispatch",
+            "content": "dispatch(actionCreator(payload)) şeklinde kullanılır."
+          }
+        ],
+        "syntax": "const dispatch = useDispatch()",
+        "code": "dispatch(toggleSidebar())",
+        "tips": [
+          "Event handler içinde dispatch kullan."
+        ],
+        "mistakes": [
+          "Render sırasında dispatch çağırmak."
+        ],
+        "task": "Tema değiştiren dispatch yaz.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "useDispatch için önce kullanım hedefini belirle: Kullanıcı etkileşimlerini Redux state değişimine bağlar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: const dispatch = useDispatch()",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Tema değiştiren dispatch yaz."
+        ],
+        "deepDive": "useDispatch, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "createSlice",
+        "slug": "create-slice",
+        "level": "Orta",
+        "summary": "Action creator ve reducerları otomatik üretir.",
+        "purpose": "Klasik Redux boilerplate kodunu azaltır.",
+        "sections": [
+          {
+            "heading": "createSlice avantajı",
+            "content": "Action type yazma yükünü ortadan kaldırır."
+          }
+        ],
+        "syntax": "createSlice({ name, initialState, reducers })",
+        "code": "export const { setTheme } = themeSlice.actions;",
+        "tips": [
+          "Reducerları küçük ve net tut."
+        ],
+        "mistakes": [
+          "Aynı slice içine ilgisiz state koymak."
+        ],
+        "task": "docsSlice içine toggleFavorite ekle.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "createSlice için önce kullanım hedefini belirle: Klasik Redux boilerplate kodunu azaltır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: createSlice({ name, initialState, reducers })",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: docsSlice içine toggleFavorite ekle."
+        ],
+        "deepDive": "createSlice, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "configureStore",
+        "slug": "configure-store",
+        "level": "Orta",
+        "summary": "Modern Redux store oluşturur.",
+        "purpose": "DevTools ve middleware varsayılanlarıyla hazır gelir.",
+        "sections": [
+          {
+            "heading": "configureStore",
+            "content": "Redux Toolkit'in önerilen store kurulumudur."
+          }
+        ],
+        "syntax": "configureStore({ reducer })",
+        "code": "const store = configureStore({ reducer: { docs: docsReducer } });",
+        "tips": [
+          "Eski createStore yerine configureStore kullan."
+        ],
+        "mistakes": [
+          "Provider'a yanlış store vermek."
+        ],
+        "task": "theme, ui ve docs reducerlarını birleştir.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "configureStore için önce kullanım hedefini belirle: DevTools ve middleware varsayılanlarıyla hazır gelir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: configureStore({ reducer })",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: theme, ui ve docs reducerlarını birleştir."
+        ],
+        "deepDive": "configureStore, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Async veri mantığı",
+        "slug": "async-veri-mantigi",
+        "level": "İleri",
+        "summary": "API verisini Redux akışına bağlama mantığıdır.",
+        "purpose": "Loading, success ve error durumlarını yönetir.",
+        "sections": [
+          {
+            "heading": "Async yaklaşım",
+            "content": "createAsyncThunk veya RTK Query kullanılabilir. Bu projede local JSON kullanıldığı için veri senkron gelir."
+          }
+        ],
+        "syntax": "pending / fulfilled / rejected",
+        "code": "createAsyncThunk('docs/fetch', async () => response.json())",
+        "tips": [
+          "Loading ve error state'lerini unutma."
+        ],
+        "mistakes": [
+          "Async sonucu doğrudan component içinde dağınık yönetmek."
+        ],
+        "task": "Sahte loading state'i olan docs ekranı tasarla.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "Async veri mantığı için önce kullanım hedefini belirle: Loading, success ve error durumlarını yönetir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: pending / fulfilled / rejected",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Sahte loading state'i olan docs ekranı tasarla."
+        ],
+        "deepDive": "Async veri mantığı, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Redux ne zaman kullanılmalı?",
+        "slug": "redux-ne-zaman-kullanilmali",
+        "level": "Orta",
+        "summary": "Global state ihtiyacı olduğunda kullanılmalıdır.",
+        "purpose": "Paylaşılan karmaşık state'i merkezi ve izlenebilir yapar.",
+        "sections": [
+          {
+            "heading": "Karar ölçütü",
+            "content": "Bir veri birçok uzak component tarafından kullanılıyor ve güncelleniyorsa Redux mantıklıdır."
+          }
+        ],
+        "syntax": "local state vs global state",
+        "code": "// tema, kullanıcı, favoriler, sepet: Redux için uygundur",
+        "tips": [
+          "Önce local state düşün, ihtiyaç büyürse Redux'a taşı."
+        ],
+        "mistakes": [
+          "Redux'u her küçük input için kullanmak."
+        ],
+        "task": "Hangi state'lerin Redux'a taşınacağını listele.",
+        "prerequisites": [
+          "@reduxjs/toolkit ve react-redux paketlerini kur.",
+          "Store ile Provider bağlantısının hazır olduğundan emin ol.",
+          "State değişimini Redux DevTools üzerinden izle."
+        ],
+        "steps": [
+          "Redux ne zaman kullanılmalı? için önce kullanım hedefini belirle: Paylaşılan karmaşık state'i merkezi ve izlenebilir yapar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: local state vs global state",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Hangi state'lerin Redux'a taşınacağını listele."
+        ],
+        "deepDive": "Redux ne zaman kullanılmalı?, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      }
+    ]
+  },
+  {
+    "category": "GSAP",
+    "categorySlug": "gsap",
+    "description": "Profesyonel web animasyonları için GSAP rehberi.",
+    "items": [
+      {
+        "title": "GSAP nedir?",
+        "slug": "gsap-nedir",
+        "level": "Başlangıç",
+        "summary": "Yüksek performanslı animasyon kütüphanesidir.",
+        "purpose": "UI girişleri, mikro etkileşimler ve timeline animasyonları oluşturur.",
+        "sections": [
+          {
+            "heading": "GSAP mantığı",
+            "content": "Elementlerin CSS/transform değerlerini zaman içinde değiştirir."
+          }
+        ],
+        "syntax": "gsap.to(target, vars)",
+        "code": "gsap.to('.box', { x: 100, duration: 1 });",
+        "tips": [
+          "Transform animasyonları daha performanslıdır."
+        ],
+        "mistakes": [
+          "Layout değiştiren pahalı animasyonlar yapmak."
+        ],
+        "task": "Bir kutuyu sağa hareket ettir.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "GSAP nedir? için önce kullanım hedefini belirle: UI girişleri, mikro etkileşimler ve timeline animasyonları oluşturur.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: gsap.to(target, vars)",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Bir kutuyu sağa hareket ettir."
+        ],
+        "deepDive": "GSAP nedir?, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "gsap.to()",
+        "slug": "to",
+        "level": "Başlangıç",
+        "summary": "Mevcut durumdan hedef değerlere animasyon yapar.",
+        "purpose": "Bir elementi belirli bir son konuma götürür.",
+        "sections": [
+          {
+            "heading": "to kullanımı",
+            "content": "En sık kullanılan GSAP metodudur."
+          }
+        ],
+        "syntax": "gsap.to(target, { x: 100 })",
+        "code": "gsap.to(cardRef.current, { y: -10, opacity: 1 });",
+        "tips": [
+          "duration ve ease ile hissi kontrol et."
+        ],
+        "mistakes": [
+          "Aynı elementi çakışan animasyonlarla yönetmek."
+        ],
+        "task": "Butona basınca kartı büyüt.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "gsap.to() için önce kullanım hedefini belirle: Bir elementi belirli bir son konuma götürür.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: gsap.to(target, { x: 100 })",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Butona basınca kartı büyüt."
+        ],
+        "deepDive": "gsap.to(), yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "gsap.from()",
+        "slug": "from",
+        "level": "Başlangıç",
+        "summary": "Başlangıç değerinden mevcut değere animasyon yapar.",
+        "purpose": "Giriş animasyonları için idealdir.",
+        "sections": [
+          {
+            "heading": "from kullanımı",
+            "content": "Element normal halindedir, animasyon verilen başlangıçtan ona gelir."
+          }
+        ],
+        "syntax": "gsap.from(target, { y: 20, opacity: 0 })",
+        "code": "gsap.from('.title', { y: 24, opacity: 0 });",
+        "tips": [
+          "Hero başlıklarında temiz sonuç verir."
+        ],
+        "mistakes": [
+          "Başlangıç opacity değerini CSS ile çakıştırmak."
+        ],
+        "task": "Başlığı aşağıdan getir.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "gsap.from() için önce kullanım hedefini belirle: Giriş animasyonları için idealdir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: gsap.from(target, { y: 20, opacity: 0 })",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Başlığı aşağıdan getir."
+        ],
+        "deepDive": "gsap.from(), yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "gsap.fromTo()",
+        "slug": "to-from-fromto",
+        "level": "Orta",
+        "summary": "Başlangıç ve bitiş değerini açıkça tanımlar.",
+        "purpose": "Animasyonun iki ucunu net kontrol eder.",
+        "sections": [
+          {
+            "heading": "fromTo",
+            "content": "Başlangıç ve hedef değerleri aynı çağrıda yazarsın."
+          }
+        ],
+        "syntax": "gsap.fromTo(target, fromVars, toVars)",
+        "code": "gsap.fromTo('.card', { y: 20, opacity: 0 }, { y: 0, opacity: 1 });",
+        "tips": [
+          "Tekrarlanabilir animasyonlarda güvenlidir."
+        ],
+        "mistakes": [
+          "from ve to objelerinde çelişkili değer yazmak."
+        ],
+        "task": "Kartları görünür hale getir.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "gsap.fromTo() için önce kullanım hedefini belirle: Animasyonun iki ucunu net kontrol eder.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: gsap.fromTo(target, fromVars, toVars)",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Kartları görünür hale getir."
+        ],
+        "deepDive": "gsap.fromTo(), yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "timeline",
+        "slug": "timeline",
+        "level": "Orta",
+        "summary": "Animasyonları sıraya koyar.",
+        "purpose": "Hero ve sayfa girişlerinde ritim oluşturur.",
+        "sections": [
+          {
+            "heading": "Timeline",
+            "content": "Birden fazla animasyonu kontrollü sırayla oynatır."
+          }
+        ],
+        "syntax": "const tl = gsap.timeline();",
+        "code": "tl.from('.title', { y: 20 }).from('.card', { opacity: 0, stagger: 0.1 });",
+        "tips": [
+          "Timeline okunabilir animasyon koreografisi sağlar."
+        ],
+        "mistakes": [
+          "Her animasyonu bağımsız yazıp zamanlamayı kaybetmek."
+        ],
+        "task": "Başlık, açıklama ve kartları sırayla oynat.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "timeline için önce kullanım hedefini belirle: Hero ve sayfa girişlerinde ritim oluşturur.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: const tl = gsap.timeline();",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Başlık, açıklama ve kartları sırayla oynat."
+        ],
+        "deepDive": "timeline, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "stagger",
+        "slug": "stagger",
+        "level": "Orta",
+        "summary": "Liste elemanlarını aralıklı animasyonla oynatır.",
+        "purpose": "Kart gridlerinde doğal giriş hissi verir.",
+        "sections": [
+          {
+            "heading": "Stagger",
+            "content": "Aynı animasyonu birden fazla elemana küçük gecikmelerle uygular."
+          }
+        ],
+        "syntax": "stagger: 0.08",
+        "code": "gsap.from('.topic-card', { y: 18, opacity: 0, stagger: 0.08 });",
+        "tips": [
+          "0.05-0.12 aralığı genelde yeterlidir."
+        ],
+        "mistakes": [
+          "Çok yüksek stagger ile kullanıcıyı bekletmek."
+        ],
+        "task": "Altı kartı sırayla getir.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "stagger için önce kullanım hedefini belirle: Kart gridlerinde doğal giriş hissi verir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: stagger: 0.08",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Altı kartı sırayla getir."
+        ],
+        "deepDive": "stagger, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "easing",
+        "slug": "easing",
+        "level": "Başlangıç",
+        "summary": "Animasyonun hız eğrisini belirler.",
+        "purpose": "Hareketi mekanik değil doğal hissettirir.",
+        "sections": [
+          {
+            "heading": "Ease",
+            "content": "power2.out gibi değerler giriş/çıkış hissini belirler."
+          }
+        ],
+        "syntax": "ease: 'power3.out'",
+        "code": "gsap.to('.box', { x: 80, ease: 'power3.out' });",
+        "tips": [
+          "UI girişlerinde out easing yumuşak hissettirir."
+        ],
+        "mistakes": [
+          "Her yerde linear kullanmak."
+        ],
+        "task": "Farklı easingleri dene.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "easing için önce kullanım hedefini belirle: Hareketi mekanik değil doğal hissettirir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: ease: 'power3.out'",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Farklı easingleri dene."
+        ],
+        "deepDive": "easing, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "duration",
+        "slug": "duration",
+        "level": "Başlangıç",
+        "summary": "Animasyon süresini belirler.",
+        "purpose": "Hız algısını kontrol eder.",
+        "sections": [
+          {
+            "heading": "Duration",
+            "content": "Saniye cinsinden yazılır."
+          }
+        ],
+        "syntax": "duration: 0.6",
+        "code": "gsap.to('.box', { opacity: 1, duration: 0.6 });",
+        "tips": [
+          "UI için 0.3-0.8 saniye arası çoğu zaman iyidir."
+        ],
+        "mistakes": [
+          "Çok uzun animasyonla akışı yavaşlatmak."
+        ],
+        "task": "Aynı animasyonu üç farklı duration ile dene.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "duration için önce kullanım hedefini belirle: Hız algısını kontrol eder.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: duration: 0.6",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Aynı animasyonu üç farklı duration ile dene."
+        ],
+        "deepDive": "duration, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "delay",
+        "slug": "delay",
+        "level": "Başlangıç",
+        "summary": "Animasyonu gecikmeli başlatır.",
+        "purpose": "Sıralı hissi basitçe kurar.",
+        "sections": [
+          {
+            "heading": "Delay",
+            "content": "Animasyon başlamadan önce bekleme süresi ekler."
+          }
+        ],
+        "syntax": "delay: 0.2",
+        "code": "gsap.from('.cta', { opacity: 0, delay: 0.3 });",
+        "tips": [
+          "Delay'i abartma, timeline daha kontrollüdür."
+        ],
+        "mistakes": [
+          "Çok fazla delay ile siteyi ağır hissettirmek."
+        ],
+        "task": "CTA butonunu gecikmeli göster.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "delay için önce kullanım hedefini belirle: Sıralı hissi basitçe kurar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: delay: 0.2",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: CTA butonunu gecikmeli göster."
+        ],
+        "deepDive": "delay, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "repeat",
+        "slug": "repeat",
+        "level": "Orta",
+        "summary": "Animasyonu tekrar ettirir.",
+        "purpose": "Dikkat çeken mikro hareketler oluşturur.",
+        "sections": [
+          {
+            "heading": "Repeat",
+            "content": "-1 değeri sonsuz tekrar anlamına gelir."
+          }
+        ],
+        "syntax": "repeat: -1",
+        "code": "gsap.to('.pulse', { scale: 1.05, repeat: -1, yoyo: true });",
+        "tips": [
+          "Sonsuz animasyonları çok dikkat dağıtıcı yapma."
+        ],
+        "mistakes": [
+          "Çok büyük hareketleri sonsuz tekrar ettirmek."
+        ],
+        "task": "Küçük bir pulse animasyonu yaz.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "repeat için önce kullanım hedefini belirle: Dikkat çeken mikro hareketler oluşturur.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: repeat: -1",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Küçük bir pulse animasyonu yaz."
+        ],
+        "deepDive": "repeat, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "yoyo",
+        "slug": "yoyo",
+        "level": "Orta",
+        "summary": "Tekrarda animasyonu tersine oynatır.",
+        "purpose": "Nefes alan hareketler oluşturur.",
+        "sections": [
+          {
+            "heading": "Yoyo",
+            "content": "repeat ile birlikte kullanıldığında animasyon ileri-geri akar."
+          }
+        ],
+        "syntax": "repeat: -1, yoyo: true",
+        "code": "gsap.to('.dot', { x: 40, repeat: -1, yoyo: true });",
+        "tips": [
+          "Loader ve küçük vurgularda kullan."
+        ],
+        "mistakes": [
+          "Yoyo olmadan sert sıçrayan tekrarlar yapmak."
+        ],
+        "task": "Bir progress göstergesi animasyonu yap.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "yoyo için önce kullanım hedefini belirle: Nefes alan hareketler oluşturur.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: repeat: -1, yoyo: true",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Bir progress göstergesi animasyonu yap."
+        ],
+        "deepDive": "yoyo, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "scroll animations",
+        "slug": "scroll-animations",
+        "level": "Orta",
+        "summary": "Scroll sırasında elementleri canlandırır.",
+        "purpose": "Uzun doküman sayfalarında bölüm girişlerini daha akıcı yapar.",
+        "sections": [
+          {
+            "heading": "Scroll animasyon",
+            "content": "IntersectionObserver veya ScrollTrigger ile yapılabilir."
+          }
+        ],
+        "syntax": "trigger on visibility",
+        "code": "gsap.from(section, { y: 24, opacity: 0 });",
+        "tips": [
+          "Okunabilirliği bozmayacak kadar hafif tut."
+        ],
+        "mistakes": [
+          "Her scroll hareketini ağır animasyonla doldurmak."
+        ],
+        "task": "Başlıkları görünür olunca fade-up yap.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "scroll animations için önce kullanım hedefini belirle: Uzun doküman sayfalarında bölüm girişlerini daha akıcı yapar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: trigger on visibility",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Başlıkları görünür olunca fade-up yap."
+        ],
+        "deepDive": "scroll animations, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "ScrollTrigger mantığı",
+        "slug": "scroll-trigger",
+        "level": "İleri",
+        "summary": "Scroll pozisyonuna bağlı animasyon mantığıdır.",
+        "purpose": "Bölüm görünür olduğunda animasyonu başlatmak veya pinlemek için kullanılır.",
+        "sections": [
+          {
+            "heading": "ScrollTrigger",
+            "content": "GSAP pluginidir. Bu projede temel mantığı anlatılır; kurulumda plugin import edilerek kullanılabilir."
+          }
+        ],
+        "syntax": "scrollTrigger: { trigger, start }",
+        "code": "gsap.from('.section', { opacity: 0, scrollTrigger: '.section' });",
+        "tips": [
+          "Performans için trigger sayısını makul tut."
+        ],
+        "mistakes": [
+          "Mobilde pin animasyonlarını kontrol etmemek."
+        ],
+        "task": "Bir bölümü görünür olunca animasyon başlat.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "ScrollTrigger mantığı için önce kullanım hedefini belirle: Bölüm görünür olduğunda animasyonu başlatmak veya pinlemek için kullanılır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: scrollTrigger: { trigger, start }",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Bir bölümü görünür olunca animasyon başlat."
+        ],
+        "deepDive": "ScrollTrigger mantığı, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "React içinde GSAP kullanımı",
+        "slug": "react-icinde-gsap",
+        "level": "Orta",
+        "summary": "Ref ve effect ile GSAP'i React'e bağlar.",
+        "purpose": "Component yaşam döngüsüyle uyumlu animasyon kurar.",
+        "sections": [
+          {
+            "heading": "React + GSAP",
+            "content": "Ref ile DOM hedefi alınır ve effect içinde animasyon çalıştırılır."
+          }
+        ],
+        "syntax": "useEffect + ref",
+        "code": "const ref = useRef(null);\nuseEffect(() => { gsap.from(ref.current, { opacity: 0 }); }, []);",
+        "tips": [
+          "Component dışındaki global selectorları dikkatli kullan."
+        ],
+        "mistakes": [
+          "Render içinde gsap çağırmak."
+        ],
+        "task": "Ref ile bir kartı fade-up yap.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "React içinde GSAP kullanımı için önce kullanım hedefini belirle: Component yaşam döngüsüyle uyumlu animasyon kurar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: useEffect + ref",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Ref ile bir kartı fade-up yap."
+        ],
+        "deepDive": "React içinde GSAP kullanımı, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "useGSAP",
+        "slug": "use-gsap",
+        "level": "İleri",
+        "summary": "@gsap/react hookudur.",
+        "purpose": "GSAP context ve cleanup yönetimini kolaylaştırır.",
+        "sections": [
+          {
+            "heading": "useGSAP",
+            "content": "@gsap/react paketi React entegrasyonunu daha güvenli hale getirir."
+          }
+        ],
+        "syntax": "useGSAP(() => {}, { scope })",
+        "code": "useGSAP(() => { gsap.from('.card', { opacity: 0 }); }, { scope: container });",
+        "tips": [
+          "Scope kullanarak animasyonu component sınırında tut."
+        ],
+        "mistakes": [
+          "Scope vermeden geniş selector kullanmak."
+        ],
+        "task": "Container içindeki kartları useGSAP ile animasyonla getir.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "useGSAP için önce kullanım hedefini belirle: GSAP context ve cleanup yönetimini kolaylaştırır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: useGSAP(() => {}, { scope })",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Container içindeki kartları useGSAP ile animasyonla getir."
+        ],
+        "deepDive": "useGSAP, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "cleanup mantığı",
+        "slug": "cleanup-mantigi",
+        "level": "İleri",
+        "summary": "Animasyonları component kaldırılırken temizler.",
+        "purpose": "Memory leak ve eski animasyon çakışmalarını önler.",
+        "sections": [
+          {
+            "heading": "Cleanup",
+            "content": "gsap.context().revert() veya useGSAP cleanup mekanizması kullanılabilir."
+          }
+        ],
+        "syntax": "return () => ctx.revert()",
+        "code": "const ctx = gsap.context(() => { gsap.from('.box', { opacity: 0 }); });\nreturn () => ctx.revert();",
+        "tips": [
+          "Route değişimlerinde cleanup önemlidir."
+        ],
+        "mistakes": [
+          "Unmount sonrası animasyonu canlı bırakmak."
+        ],
+        "task": "Effect cleanup ile animasyonu temizle.",
+        "prerequisites": [
+          "gsap paketini kur.",
+          "Animasyon hedefini class veya ref ile belirle.",
+          "Animasyonu component lifecycle içinde güvenli biçimde çalıştır."
+        ],
+        "steps": [
+          "cleanup mantığı için önce kullanım hedefini belirle: Memory leak ve eski animasyon çakışmalarını önler.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: return () => ctx.revert()",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Effect cleanup ile animasyonu temizle."
+        ],
+        "deepDive": "cleanup mantığı, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      }
+    ]
+  },
+  {
+    "category": "TailwindCSS",
+    "categorySlug": "tailwind",
+    "description": "Utility-first CSS ile hızlı ve tutarlı arayüz geliştirme.",
+    "items": [
+      {
+        "title": "Tailwind nedir?",
+        "slug": "tailwind-nedir",
+        "level": "Başlangıç",
+        "summary": "Utility-first CSS frameworküdür.",
+        "purpose": "CSS dosyası büyütmeden hızlı UI geliştirmeni sağlar.",
+        "sections": [
+          {
+            "heading": "Mantık",
+            "content": "Hazır küçük classlar birleştirilerek tasarım oluşturulur."
+          }
+        ],
+        "syntax": "className='p-4 rounded bg-white'",
+        "code": "<div className=\"rounded bg-white p-6 shadow\">Kart</div>",
+        "tips": [
+          "Tekrarlanan desenleri component yap."
+        ],
+        "mistakes": [
+          "Aşırı uzun classları componentlere bölmemek."
+        ],
+        "task": "Basit kart componenti tasarla.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu ve content yollarını tamamla.",
+          "Mobil öncelikli temel classları yaz.",
+          "Responsive ve state varyantlarını ekle."
+        ],
+        "steps": [
+          "Tailwind nedir? için önce kullanım hedefini belirle: CSS dosyası büyütmeden hızlı UI geliştirmeni sağlar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: className='p-4 rounded bg-white'",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Basit kart componenti tasarla."
+        ],
+        "deepDive": "Tailwind nedir?, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Utility-first mantığı",
+        "slug": "utility-first",
+        "level": "Başlangıç",
+        "summary": "Her class tek bir CSS kararını temsil eder.",
+        "purpose": "Tasarım kararlarını markup içinde görünür yapar.",
+        "sections": [
+          {
+            "heading": "Utility",
+            "content": "px-4 yatay padding, text-lg yazı boyutu, flex layout anlamına gelir."
+          }
+        ],
+        "syntax": "flex items-center gap-3",
+        "code": "<button className=\"flex items-center gap-2 rounded px-4 py-2\">Kaydet</button>",
+        "tips": [
+          "Okunabilirlik için classları mantıksal sırada yaz."
+        ],
+        "mistakes": [
+          "Her şeyi arbitrary value ile yazmak."
+        ],
+        "task": "Iconlu buton oluştur.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu ve content yollarını tamamla.",
+          "Mobil öncelikli temel classları yaz.",
+          "Responsive ve state varyantlarını ekle."
+        ],
+        "steps": [
+          "Utility-first mantığı için önce kullanım hedefini belirle: Tasarım kararlarını markup içinde görünür yapar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: flex items-center gap-3",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Iconlu buton oluştur."
+        ],
+        "deepDive": "Utility-first mantığı, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Responsive classlar",
+        "slug": "responsive-classlar",
+        "level": "Başlangıç",
+        "summary": "Ekran boyutuna göre class uygular.",
+        "purpose": "Mobil, tablet ve desktop düzenlerini kurar.",
+        "sections": [
+          {
+            "heading": "Mobile-first",
+            "content": "Temel class mobil için, md/lg prefixleri daha büyük ekranlar içindir."
+          }
+        ],
+        "syntax": "grid md:grid-cols-2 lg:grid-cols-4",
+        "code": "<section className=\"grid gap-4 md:grid-cols-2 lg:grid-cols-4\" />",
+        "tips": [
+          "Önce mobil tasarla."
+        ],
+        "mistakes": [
+          "Sadece desktop düşünmek."
+        ],
+        "task": "Responsive kart grid oluştur.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu ve content yollarını tamamla.",
+          "Mobil öncelikli temel classları yaz.",
+          "Responsive ve state varyantlarını ekle."
+        ],
+        "steps": [
+          "Responsive classlar için önce kullanım hedefini belirle: Mobil, tablet ve desktop düzenlerini kurar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: grid md:grid-cols-2 lg:grid-cols-4",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Responsive kart grid oluştur."
+        ],
+        "deepDive": "Responsive classlar, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Hover/focus classları",
+        "slug": "hover-focus-classlari",
+        "level": "Başlangıç",
+        "summary": "Etkileşim durumlarını class ile yönetir.",
+        "purpose": "Buton, link ve form feedbacklerini tasarlar.",
+        "sections": [
+          {
+            "heading": "State variants",
+            "content": "hover:, focus:, active: gibi prefixler kullanılır."
+          }
+        ],
+        "syntax": "hover:bg-primary focus:ring",
+        "code": "<button className=\"hover:bg-blue-700 focus:ring-2\">Kaydet</button>",
+        "tips": [
+          "Focus stilleri erişilebilirlik için önemlidir."
+        ],
+        "mistakes": [
+          "Keyboard focus'u görünmez yapmak."
+        ],
+        "task": "Focus ring olan input tasarla.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu ve content yollarını tamamla.",
+          "Mobil öncelikli temel classları yaz.",
+          "Responsive ve state varyantlarını ekle."
+        ],
+        "steps": [
+          "Hover/focus classları için önce kullanım hedefini belirle: Buton, link ve form feedbacklerini tasarlar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: hover:bg-primary focus:ring",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Focus ring olan input tasarla."
+        ],
+        "deepDive": "Hover/focus classları, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Flex/grid kullanımı",
+        "slug": "flex-grid-kullanimi",
+        "level": "Başlangıç",
+        "summary": "Layout kurmanın ana yollarıdır.",
+        "purpose": "Satır, kolon ve kompleks grid düzenleri oluşturur.",
+        "sections": [
+          {
+            "heading": "Flex vs Grid",
+            "content": "Flex tek boyutlu, grid iki boyutlu layout için uygundur."
+          }
+        ],
+        "syntax": "flex items-center / grid grid-cols-3",
+        "code": "<div className=\"grid gap-6 lg:grid-cols-3\">...</div>",
+        "tips": [
+          "Kart listelerinde grid, navbarlarda flex düşün."
+        ],
+        "mistakes": [
+          "Her layoutu flex ile zorlamak."
+        ],
+        "task": "Sidebar + content layout yaz.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu ve content yollarını tamamla.",
+          "Mobil öncelikli temel classları yaz.",
+          "Responsive ve state varyantlarını ekle."
+        ],
+        "steps": [
+          "Flex/grid kullanımı için önce kullanım hedefini belirle: Satır, kolon ve kompleks grid düzenleri oluşturur.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: flex items-center / grid grid-cols-3",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Sidebar + content layout yaz."
+        ],
+        "deepDive": "Flex/grid kullanımı, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Dark mode mantığı",
+        "slug": "dark-mode-mantigi",
+        "level": "Orta",
+        "summary": "Karanlık tema varyantlarını yönetir.",
+        "purpose": "Kullanıcı tercihine uygun renk sistemi kurar.",
+        "sections": [
+          {
+            "heading": "Dark mode",
+            "content": "Tailwind dark variant veya DaisyUI tema sistemi kullanılabilir."
+          }
+        ],
+        "syntax": "dark:bg-slate-900",
+        "code": "<div className=\"bg-white dark:bg-slate-900\" />",
+        "tips": [
+          "Renkleri token mantığıyla düşün."
+        ],
+        "mistakes": [
+          "Sadece background değiştirip text rengini unutmak."
+        ],
+        "task": "Light/dark uyumlu kart tasarla.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu ve content yollarını tamamla.",
+          "Mobil öncelikli temel classları yaz.",
+          "Responsive ve state varyantlarını ekle."
+        ],
+        "steps": [
+          "Dark mode mantığı için önce kullanım hedefini belirle: Kullanıcı tercihine uygun renk sistemi kurar.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: dark:bg-slate-900",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Light/dark uyumlu kart tasarla."
+        ],
+        "deepDive": "Dark mode mantığı, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      }
+    ]
+  },
+  {
+    "category": "DaisyUI",
+    "categorySlug": "daisyui",
+    "description": "Tailwind üzerine kurulu component ve tema sistemi.",
+    "items": [
+      {
+        "title": "DaisyUI nedir?",
+        "slug": "daisyui-nedir",
+        "level": "Başlangıç",
+        "summary": "Tailwind için component classları sağlar.",
+        "purpose": "Hızlı ve tutarlı UI üretir.",
+        "sections": [
+          {
+            "heading": "DaisyUI",
+            "content": "btn, card, alert gibi semantik classlarla Tailwind tasarımını hızlandırır."
+          }
+        ],
+        "syntax": "className='btn btn-primary'",
+        "code": "<button className=\"btn btn-primary\">Kaydet</button>",
+        "tips": [
+          "DaisyUI + Tailwind utility birlikte kullanılabilir."
+        ],
+        "mistakes": [
+          "Tema tokenlarını kullanmadan sabit renk yazmak."
+        ],
+        "task": "Primary ve outline buton oluştur.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu tamamla.",
+          "daisyui paketini Tailwind plugin listesine ekle.",
+          "Tema classlarını kullanmadan önce data-theme değerini kontrol et."
+        ],
+        "steps": [
+          "DaisyUI nedir? için önce kullanım hedefini belirle: Hızlı ve tutarlı UI üretir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: className='btn btn-primary'",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Primary ve outline buton oluştur."
+        ],
+        "deepDive": "DaisyUI nedir?, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Theme kullanımı",
+        "slug": "theme-kullanimi",
+        "level": "Başlangıç",
+        "summary": "DaisyUI temasını React state, useEffect ve localStorage ile kalıcı olarak yönetir.",
+        "purpose": "Kullanıcının seçtiği temayı anında uygulamak, sayfa yenilendiğinde korumak ve tüm DaisyUI componentlerinin aynı renk sistemini kullanmasını sağlamak.",
+        "sections": [
+          {
+            "heading": "1. DaisyUI teması nasıl çalışır?",
+            "content": "DaisyUI aktif temayı html elementindeki data-theme attribute üzerinden okur. data-theme=\"dark\" olduğunda btn-primary, bg-base-100 ve text-base-content gibi classlar dark temasının renk tokenlarını kullanır."
+          },
+          {
+            "heading": "2. Başlangıç temasını localStorage üzerinden oku",
+            "content": "useState içine doğrudan sabit değer vermek yerine lazy initializer kullan. Böylece localStorage yalnızca ilk render sırasında okunur. Daha önce seçim yoksa light temasına dön."
+          },
+          {
+            "heading": "3. useEffect ile data-theme ve localStorage güncelle",
+            "content": "theme state değiştiğinde çalışan effect, document.documentElement üzerine data-theme yazar ve aynı değeri localStorage içine kaydeder. Dependency array içinde theme bulunduğu için effect yalnızca tema değiştiğinde tekrar çalışır."
+          },
+          {
+            "heading": "4. Tema seçici arayüzünü oluştur",
+            "content": "Select veya butonlardan gelen değeri setTheme ile state içine yaz. React yeniden render eder; ardından effect yeni temayı DOM ve localStorage ile eşitler."
+          },
+          {
+            "heading": "5. İlk yüklemede parlama sorununu önle",
+            "content": "Production projelerinde tema scriptini React bundle çalışmadan önce head içinde çalıştırmak daha iyidir. Böylece kayıtlı dark tema varsa önce light ekran gösterilip sonra dark temaya geçilmez."
+          }
+        ],
+        "syntax": "const [theme, setTheme] = useState(() => localStorage.getItem('frontendlab-theme') || 'light');",
+        "code": "import { useEffect, useState } from 'react';\n\nconst themes = ['light', 'dark', 'cupcake', 'forest'];\n\nexport function ThemeSelector() {\n  // 1) Kayıtlı temayı yalnızca ilk render sırasında oku.\n  const [theme, setTheme] = useState(() => {\n    return localStorage.getItem('frontendlab-theme') || 'light';\n  });\n\n  // 2) State değiştiğinde hem DOM'u hem kalıcı kaydı güncelle.\n  useEffect(() => {\n    document.documentElement.setAttribute('data-theme', theme);\n    localStorage.setItem('frontendlab-theme', theme);\n  }, [theme]);\n\n  return (\n    <label className=\"form-control w-full max-w-xs\">\n      <span className=\"label-text mb-2\">Tema seç</span>\n      <select\n        className=\"select select-bordered\"\n        value={theme}\n        onChange={(event) => setTheme(event.target.value)}\n      >\n        {themes.map((item) => (\n          <option key={item} value={item}>{item}</option>\n        ))}\n      </select>\n    </label>\n  );\n}",
+        "tips": [
+          "Tema seçimini localStorage'a kaydet."
+        ],
+        "mistakes": [
+          "Tema değişince kontrastı kontrol etmemek."
+        ],
+        "task": "Tema seçiciyi butonlu hale getir, sistem temasını prefers-color-scheme ile algıla ve “sistem” seçeneği ekle.",
+        "prerequisites": [
+          "tailwind.config.js içinde daisyui pluginini ekle.",
+          "Kullanacağın temaları daisyui.themes listesinde tanımla.",
+          "Componentin tarayıcı ortamında çalıştığından emin ol."
+        ],
+        "steps": [
+          "DaisyUI pluginini ve tema listesini yapılandır.",
+          "useState lazy initializer ile kayıtlı temayı oku.",
+          "useEffect içinde data-theme attribute değerini güncelle.",
+          "Aynı effect içinde temayı localStorage içine kaydet.",
+          "Select onChange ile setTheme çağır.",
+          "Sayfayı yenileyip seçimin korunduğunu doğrula.",
+          "Dark/light geçişinde bütün DaisyUI componentlerinin renklerini kontrol et."
+        ],
+        "deepDive": "State, React arayüzünün aktif tema bilgisidir; data-theme, DaisyUI stil motorunun okuduğu DOM değeridir; localStorage ise tarayıcı kapansa bile seçimi koruyan kalıcı katmandır. useEffect bu üç katmanı senkron tutar. Effect cleanup gerektirmez çünkü event listener veya timer oluşturmuyoruz.",
+        "checklist": [
+          "Tema ilk açılışta localStorage üzerinden geliyor.",
+          "data-theme html elementine yazılıyor.",
+          "Tema seçimi yenilemeden sonra korunuyor.",
+          "Geçersiz veya boş kayıt için light fallback var.",
+          "Buton, kart, input ve metin kontrastları her temada kontrol edildi."
+        ]
+      },
+      {
+        "title": "Button",
+        "slug": "button",
+        "level": "Başlangıç",
+        "summary": "Hazır buton stilleri sunar.",
+        "purpose": "CTA ve aksiyon butonları oluşturur.",
+        "sections": [
+          {
+            "heading": "Button",
+            "content": "btn classı temel buton stilini verir."
+          }
+        ],
+        "syntax": "btn btn-primary",
+        "code": "<button className=\"btn btn-primary btn-sm\">Başla</button>",
+        "tips": [
+          "Buton metinlerini aksiyon odaklı yaz."
+        ],
+        "mistakes": [
+          "Aynı önemde çok fazla primary buton kullanmak."
+        ],
+        "task": "Kaydet ve iptal butonları oluştur.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu tamamla.",
+          "daisyui paketini Tailwind plugin listesine ekle.",
+          "Tema classlarını kullanmadan önce data-theme değerini kontrol et."
+        ],
+        "steps": [
+          "Button için önce kullanım hedefini belirle: CTA ve aksiyon butonları oluşturur.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: btn btn-primary",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Kaydet ve iptal butonları oluştur."
+        ],
+        "deepDive": "Button, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Card",
+        "slug": "card",
+        "level": "Başlangıç",
+        "summary": "İçerik kutuları oluşturur.",
+        "purpose": "Konu, özellik ve ürün kartları için kullanılır.",
+        "sections": [
+          {
+            "heading": "Card",
+            "content": "card, card-body, card-title classlarıyla hızlı yapı kurulur."
+          }
+        ],
+        "syntax": "card bg-base-100 shadow",
+        "code": "<div className=\"card bg-base-100 shadow\"><div className=\"card-body\">Kart</div></div>",
+        "tips": [
+          "Kart içeriğini taranabilir tut."
+        ],
+        "mistakes": [
+          "Kart içinde kart kullanarak görsel karmaşa yaratmak."
+        ],
+        "task": "TopicCard componenti tasarla.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu tamamla.",
+          "daisyui paketini Tailwind plugin listesine ekle.",
+          "Tema classlarını kullanmadan önce data-theme değerini kontrol et."
+        ],
+        "steps": [
+          "Card için önce kullanım hedefini belirle: Konu, özellik ve ürün kartları için kullanılır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: card bg-base-100 shadow",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: TopicCard componenti tasarla."
+        ],
+        "deepDive": "Card, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Navbar",
+        "slug": "navbar",
+        "level": "Başlangıç",
+        "summary": "Üst navigasyon oluşturur.",
+        "purpose": "Logo, menü, arama ve tema kontrolünü taşır.",
+        "sections": [
+          {
+            "heading": "Navbar",
+            "content": "navbar-start, navbar-center ve navbar-end alanları sağlar."
+          }
+        ],
+        "syntax": "navbar",
+        "code": "<div className=\"navbar bg-base-100\"><div className=\"navbar-start\">Logo</div></div>",
+        "tips": [
+          "Mobil ve desktop alanlarını ayrı düşün."
+        ],
+        "mistakes": [
+          "Mobilde taşan nav linkleri bırakmak."
+        ],
+        "task": "Responsive navbar oluştur.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu tamamla.",
+          "daisyui paketini Tailwind plugin listesine ekle.",
+          "Tema classlarını kullanmadan önce data-theme değerini kontrol et."
+        ],
+        "steps": [
+          "Navbar için önce kullanım hedefini belirle: Logo, menü, arama ve tema kontrolünü taşır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: navbar",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Responsive navbar oluştur."
+        ],
+        "deepDive": "Navbar, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Drawer",
+        "slug": "drawer",
+        "level": "Orta",
+        "summary": "Mobil sidebar yapısı sağlar.",
+        "purpose": "Küçük ekranda menüyü açılır panel olarak gösterir.",
+        "sections": [
+          {
+            "heading": "Drawer",
+            "content": "drawer classı checkbox veya state ile kontrol edilebilir."
+          }
+        ],
+        "syntax": "drawer drawer-mobile",
+        "code": "<div className=\"drawer\"><input className=\"drawer-toggle\" /></div>",
+        "tips": [
+          "Drawer kapanınca focus ve scroll davranışını kontrol et."
+        ],
+        "mistakes": [
+          "Mobilde kapatma aksiyonu koymamak."
+        ],
+        "task": "Sidebar drawer tasarla.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu tamamla.",
+          "daisyui paketini Tailwind plugin listesine ekle.",
+          "Tema classlarını kullanmadan önce data-theme değerini kontrol et."
+        ],
+        "steps": [
+          "Drawer için önce kullanım hedefini belirle: Küçük ekranda menüyü açılır panel olarak gösterir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: drawer drawer-mobile",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Sidebar drawer tasarla."
+        ],
+        "deepDive": "Drawer, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Alert",
+        "slug": "alert",
+        "level": "Başlangıç",
+        "summary": "Bilgi ve uyarı kutuları oluşturur.",
+        "purpose": "Kullanıcıya durum mesajı verir.",
+        "sections": [
+          {
+            "heading": "Alert",
+            "content": "alert-info, alert-warning gibi varyantları vardır."
+          }
+        ],
+        "syntax": "alert alert-info",
+        "code": "<div className=\"alert alert-warning\">Dikkat</div>",
+        "tips": [
+          "Mesajları kısa ve net yaz."
+        ],
+        "mistakes": [
+          "Her şeyi alert yapıp önem seviyesini düşürmek."
+        ],
+        "task": "İpucu ve uyarı alertleri oluştur.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu tamamla.",
+          "daisyui paketini Tailwind plugin listesine ekle.",
+          "Tema classlarını kullanmadan önce data-theme değerini kontrol et."
+        ],
+        "steps": [
+          "Alert için önce kullanım hedefini belirle: Kullanıcıya durum mesajı verir.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: alert alert-info",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: İpucu ve uyarı alertleri oluştur."
+        ],
+        "deepDive": "Alert, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Dropdown",
+        "slug": "dropdown",
+        "level": "Başlangıç",
+        "summary": "Açılır menü oluşturur.",
+        "purpose": "Tema seçimi veya aksiyon listeleri için kullanılır.",
+        "sections": [
+          {
+            "heading": "Dropdown",
+            "content": "dropdown-content ile menü içeriği gösterilir."
+          }
+        ],
+        "syntax": "dropdown",
+        "code": "<div className=\"dropdown\"><button>Temalar</button><ul className=\"dropdown-content menu\"></ul></div>",
+        "tips": [
+          "Menü genişliğini sabit tut."
+        ],
+        "mistakes": [
+          "Dropdown'u klavyeyle erişilemez bırakmak."
+        ],
+        "task": "Tema dropdownı oluştur.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu tamamla.",
+          "daisyui paketini Tailwind plugin listesine ekle.",
+          "Tema classlarını kullanmadan önce data-theme değerini kontrol et."
+        ],
+        "steps": [
+          "Dropdown için önce kullanım hedefini belirle: Tema seçimi veya aksiyon listeleri için kullanılır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: dropdown",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Tema dropdownı oluştur."
+        ],
+        "deepDive": "Dropdown, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Modal",
+        "slug": "modal",
+        "level": "Orta",
+        "summary": "Odaklı dialog penceresi sağlar.",
+        "purpose": "Onay, form veya detay gösterimi için kullanılır.",
+        "sections": [
+          {
+            "heading": "Modal",
+            "content": "modal ve modal-box classları ile yapılır."
+          }
+        ],
+        "syntax": "modal modal-open",
+        "code": "<div className=\"modal modal-open\"><div className=\"modal-box\">İçerik</div></div>",
+        "tips": [
+          "Modalı kapatma yolu her zaman olmalı."
+        ],
+        "mistakes": [
+          "Uzun sayfaları modal içine sıkıştırmak."
+        ],
+        "task": "Onay modalı tasarla.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu tamamla.",
+          "daisyui paketini Tailwind plugin listesine ekle.",
+          "Tema classlarını kullanmadan önce data-theme değerini kontrol et."
+        ],
+        "steps": [
+          "Modal için önce kullanım hedefini belirle: Onay, form veya detay gösterimi için kullanılır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: modal modal-open",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Onay modalı tasarla."
+        ],
+        "deepDive": "Modal, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      },
+      {
+        "title": "Tabs",
+        "slug": "tabs",
+        "level": "Orta",
+        "summary": "Sekmeli içerik oluşturur.",
+        "purpose": "Aynı bağlamdaki farklı görünümleri ayırır.",
+        "sections": [
+          {
+            "heading": "Tabs",
+            "content": "tabs ve tab classları ile sekmeler kurulur."
+          }
+        ],
+        "syntax": "tabs tabs-boxed",
+        "code": "<div className=\"tabs\"><button className=\"tab tab-active\">Önizleme</button></div>",
+        "tips": [
+          "Sekmeler arası içerik ilişkili olmalı."
+        ],
+        "mistakes": [
+          "Navigasyon yerine gereksiz tabs kullanmak."
+        ],
+        "task": "Kod/önizleme sekmesi oluştur.",
+        "prerequisites": [
+          "TailwindCSS kurulumunu tamamla.",
+          "daisyui paketini Tailwind plugin listesine ekle.",
+          "Tema classlarını kullanmadan önce data-theme değerini kontrol et."
+        ],
+        "steps": [
+          "Tabs için önce kullanım hedefini belirle: Aynı bağlamdaki farklı görünümleri ayırır.",
+          "Temel yapıyı kur ve şu söz dizimini başlangıç noktası olarak kullan: tabs tabs-boxed",
+          "Örnek kodu aynen çalıştır; ardından tek bir değeri değiştirerek sonucu gözlemle.",
+          "Tarayıcı konsolunu, React DevTools veya ilgili geliştirme aracını kullanarak davranışı doğrula.",
+          "Son olarak mini görevi kendi başına tamamla: Kod/önizleme sekmesi oluştur."
+        ],
+        "deepDive": "Tabs, yalnızca söz dizimini ezberleyerek değil; verinin nereden geldiğini, hangi anda değiştiğini ve arayüzü nasıl etkilediğini izleyerek öğrenilmelidir. Örneği önce en küçük haliyle çalıştır, sonra her satırın sorumluluğunu ayır ve olası hata durumlarını test et.",
+        "checklist": [
+          "Import ve kurulum doğru.",
+          "Örnek hata vermeden çalışıyor.",
+          "Değer değişince arayüz beklenen şekilde güncelleniyor.",
+          "Yenileme, boş veri ve hızlı kullanıcı etkileşimi test edildi."
+        ]
+      }
+    ]
+  }
+]
